@@ -1,0 +1,261 @@
+{
+    "appName": "RiemannSketchpad",
+    "version": "1.1.0",
+    "model": "riemann",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": 0.9434563530497264,
+            "y": 0.10482848367219182,
+            "z": 0.31448545101657543
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": -0.20177330892212733,
+            "y": 0.20177330892212733,
+            "z": 0.9584232173801047
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "x": 0.10101525445522108,
+            "y": 0.9091372900969897,
+            "z": 0.4040610178208843
+        },
+        {
+            "id": 3,
+            "type": "FreePoint",
+            "x": 0.20739033894608505,
+            "y": -0.8295613557843402,
+            "z": 0.5184758473652126
+        },
+        {
+            "id": 4,
+            "type": "Line",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 5,
+            "type": "Line",
+            "parentIds": [
+                2,
+                3
+            ]
+        },
+        {
+            "id": 6,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 7,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                3
+            ]
+        },
+        {
+            "id": 8,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                4,
+                5
+            ],
+            "sign": 1
+        },
+        {
+            "id": 9,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                4,
+                5
+            ],
+            "sign": -1
+        },
+        {
+            "id": 10,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                6,
+                7
+            ],
+            "sign": 1
+        },
+        {
+            "id": 11,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                6,
+                7
+            ],
+            "sign": -1
+        },
+        {
+            "id": 12,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                4,
+                7
+            ],
+            "sign": 1
+        },
+        {
+            "id": 13,
+            "type": "Circle",
+            "parentIds": [
+                0,
+                2
+            ]
+        },
+        {
+            "id": 14,
+            "type": "Circle",
+            "parentIds": [
+                1,
+                3
+            ]
+        },
+        {
+            "id": 15,
+            "type": "FreePoint",
+            "x": 0.15056568396854866,
+            "y": 0.903394103811292,
+            "z": 0.4015084905827965
+        },
+        {
+            "id": 16,
+            "type": "Circle",
+            "parentIds": [
+                2,
+                15
+            ]
+        },
+        {
+            "id": 17,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                4,
+                13
+            ],
+            "sign": 1
+        },
+        {
+            "id": 18,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                4,
+                13
+            ],
+            "sign": -1
+        },
+        {
+            "id": 19,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                6,
+                13
+            ],
+            "sign": 1
+        },
+        {
+            "id": 20,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                6,
+                13
+            ],
+            "sign": -1
+        },
+        {
+            "id": 21,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                4,
+                16
+            ],
+            "sign": 1
+        },
+        {
+            "id": 22,
+            "type": "CircleCircleIntersection",
+            "parentIds": [
+                13,
+                14
+            ],
+            "sign": 1
+        },
+        {
+            "id": 23,
+            "type": "CircleCircleIntersection",
+            "parentIds": [
+                13,
+                14
+            ],
+            "sign": -1
+        },
+        {
+            "id": 24,
+            "type": "CircleCircleIntersection",
+            "parentIds": [
+                13,
+                16
+            ],
+            "sign": 1
+        },
+        {
+            "id": 25,
+            "type": "CircleCircleIntersection",
+            "parentIds": [
+                13,
+                16
+            ],
+            "sign": -1
+        },
+        {
+            "id": 26,
+            "type": "Midpoint",
+            "parentIds": [
+                8,
+                22
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {},
+        "1": {},
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {},
+        "10": {},
+        "11": {},
+        "12": {},
+        "13": {},
+        "14": {},
+        "15": {},
+        "16": {},
+        "17": {},
+        "18": {},
+        "19": {},
+        "20": {},
+        "21": {},
+        "22": {},
+        "23": {},
+        "24": {},
+        "25": {},
+        "26": {}
+    }
+}

@@ -29,6 +29,8 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // FixtureGoldenTest reads these, so a fixture or golden change must re-run the tests.
+    inputs.dir("riemann-sketchpad-js/fixtures")
     testLogging {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }

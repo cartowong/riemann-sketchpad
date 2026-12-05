@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>riemann-sketchpad-js — Riemann Sketchpad</title>
+    <link rel="icon" type="image/png" href="../images/app-icon.png">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        pre { overflow-x: auto; background: #f6f8fa; padding: 8px 12px; border-radius: 6px; margin: 8px 0 16px; font-size: 0.9rem; }
+        riemann-diagram { margin: 8px 0 16px; }
+    </style>
+    <script src="riemann-sketchpad.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <a href="../"><img src="../images/app-icon.svg" alt="Riemann Sketchpad icon"></a>
+            <h1>riemann-sketchpad-js</h1>
+            <p class="tagline">Show diagrams made with Riemann Sketchpad on any web page, as a picture or with draggable points and a turnable sphere.</p>
+        </header>
+
+        <section class="content">
+            <h2>A static diagram</h2>
+            <p>One tag and the <code>.json</code> file the app saved. The camera is set with <code>azimuth</code> and <code>elevation</code>.</p>
+            <pre><code>&lt;riemann-diagram src="demo.json" width="500" azimuth="20" elevation="15"&gt;&lt;/riemann-diagram&gt;</code></pre>
+            <riemann-diagram src="demo.json" width="500" azimuth="20" elevation="15" alt="A construction on the Riemann sphere"></riemann-diagram>
+
+            <h2>An interactive diagram</h2>
+            <p>Add <code>interactive</code>, drag the free points that face you, and turn the sphere with the sliders. Everything built from the points follows, exactly as in the app. Here the far side of the sphere is shown faintly with <code>back-face</code>.</p>
+            <pre><code>&lt;riemann-diagram src="demo.json" width="500" interactive back-face&gt;&lt;/riemann-diagram&gt;</code></pre>
+            <riemann-diagram id="interactive" src="demo.json" width="500" interactive back-face alt="The same construction, with draggable points and a turnable sphere"></riemann-diagram>
+            <p><button type="button" id="reset">Reset</button></p>
+        </section>
+
+        <footer class="site-footer">
+            <nav>
+                <a href="../index.html">Home</a>
+                <a href="https://github.com/cartowong/riemann-sketchpad/tree/main/riemann-sketchpad-js">Documentation</a>
+                <a href="https://github.com/cartowong/riemann-sketchpad">GitHub</a>
+            </nav>
+            <p>&copy; 2026 Carto Wong</p>
+        </footer>
+    </div>
+    <script>
+        document.getElementById("reset").addEventListener("click", function () {
+            document.getElementById("interactive").reset();
+        });
+    </script>
+</body>
+</html>

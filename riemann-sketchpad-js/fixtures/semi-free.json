@@ -1,0 +1,115 @@
+{
+    "appName": "RiemannSketchpad",
+    "version": "1.1.0",
+    "model": "riemann",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": 0.30942637387763805,
+            "y": 0.2062842492517587,
+            "z": 0.9282791216329142
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": -0.5270462766947298,
+            "y": 0.10540925533894598,
+            "z": 0.8432740427115678
+        },
+        {
+            "id": 2,
+            "type": "Line",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 3,
+            "type": "FreePointOnLine",
+            "parentIds": [
+                2
+            ],
+            "t": 2.5
+        },
+        {
+            "id": 4,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 5,
+            "type": "FreePointOnSegment",
+            "parentIds": [
+                4
+            ],
+            "t": 0.3
+        },
+        {
+            "id": 6,
+            "type": "Circle",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 7,
+            "type": "FreePointOnCircle",
+            "parentIds": [
+                6
+            ],
+            "theta": 1.2
+        },
+        {
+            "id": 8,
+            "type": "Midpoint",
+            "parentIds": [
+                3,
+                5
+            ]
+        },
+        {
+            "id": 9,
+            "type": "FreePointOnLine",
+            "parentIds": [
+                2
+            ],
+            "t": 5.5
+        },
+        {
+            "id": 10,
+            "type": "FreePointOnSegment",
+            "parentIds": [
+                4
+            ],
+            "t": 1.0
+        },
+        {
+            "id": 11,
+            "type": "FreePointOnCircle",
+            "parentIds": [
+                6
+            ],
+            "theta": 6.0
+        }
+    ],
+    "metadata": {
+        "0": {},
+        "1": {},
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {},
+        "10": {},
+        "11": {}
+    }
+}
