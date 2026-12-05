@@ -11,6 +11,13 @@
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **CI:** GitHub Actions `ci.yml` for running tests on PRs. `release.yml` builds macOS (.dmg) and Windows (.msi) installers on `v*` tag push.
 
+## Planned Sub-project: riemann-sketchpad-js
+
+A TypeScript library that shows saved diagrams on web pages as inline SVG, modelled on `euclid-sketchpad-js` in the Euclid Sketchpad repository. Its interactive mode adds Azimuth and Elevation sliders to point dragging.
+
+- **Status:** design in progress, nothing implemented.
+- **Design:** `riemann-sketchpad-js/docs/SPEC.md`. Sections 1–8 are agreed; section 9 lists the open questions (mostly rendering details) to settle before implementing.
+
 ## Planned Package Structure
 
 ```
