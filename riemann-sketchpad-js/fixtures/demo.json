@@ -1,0 +1,567 @@
+{
+    "appName": "RiemannSketchpad",
+    "version": "1.0.0",
+    "model": "riemann",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": -0.2075134168157424,
+            "y": 0.26654740608228983,
+            "z": 0.9412176486616998
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": -0.5676691729323309,
+            "y": -0.13721804511278196,
+            "z": 0.811740671765158
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "x": 0.21804511278195488,
+            "y": -0.38533834586466165,
+            "z": 0.8966441256140537
+        },
+        {
+            "id": 3,
+            "type": "Line",
+            "parentIds": [
+                1,
+                0
+            ]
+        },
+        {
+            "id": 4,
+            "type": "Line",
+            "parentIds": [
+                1,
+                2
+            ]
+        },
+        {
+            "id": 5,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 6,
+            "type": "Line",
+            "parentIds": [
+                1,
+                2
+            ]
+        },
+        {
+            "id": 7,
+            "type": "Line",
+            "parentIds": [
+                1,
+                0
+            ]
+        },
+        {
+            "id": 8,
+            "type": "Circle",
+            "parentIds": [
+                1,
+                0
+            ]
+        },
+        {
+            "id": 9,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                6,
+                8
+            ],
+            "sign": 1
+        },
+        {
+            "id": 10,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                9
+            ]
+        },
+        {
+            "id": 11,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                1,
+                10
+            ]
+        },
+        {
+            "id": 12,
+            "type": "Line",
+            "parentIds": [
+                1,
+                11
+            ]
+        },
+        {
+            "id": 13,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 14,
+            "type": "Line",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 15,
+            "type": "Line",
+            "parentIds": [
+                0,
+                2
+            ]
+        },
+        {
+            "id": 16,
+            "type": "Circle",
+            "parentIds": [
+                0,
+                2
+            ]
+        },
+        {
+            "id": 17,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                14,
+                16
+            ],
+            "sign": 1
+        },
+        {
+            "id": 18,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                17
+            ]
+        },
+        {
+            "id": 19,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                0,
+                18
+            ]
+        },
+        {
+            "id": 20,
+            "type": "Line",
+            "parentIds": [
+                0,
+                19
+            ]
+        },
+        {
+            "id": 21,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                12,
+                20
+            ],
+            "sign": -1
+        },
+        {
+            "id": 22,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                21,
+                3
+            ]
+        },
+        {
+            "id": 23,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                3,
+                22
+            ],
+            "sign": 1
+        },
+        {
+            "id": 24,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                21,
+                4
+            ]
+        },
+        {
+            "id": 25,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                4,
+                24
+            ],
+            "sign": -1
+        },
+        {
+            "id": 26,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                21,
+                5
+            ]
+        },
+        {
+            "id": 27,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                5,
+                26
+            ],
+            "sign": -1
+        },
+        {
+            "id": 28,
+            "type": "Circle",
+            "parentIds": [
+                21,
+                25
+            ]
+        },
+        {
+            "id": 29,
+            "type": "FreePointOnLine",
+            "parentIds": [
+                4
+            ],
+            "t": 1.190707832511212
+        },
+        {
+            "id": 30,
+            "type": "Line",
+            "parentIds": [
+                2,
+                29
+            ]
+        },
+        {
+            "id": 31,
+            "type": "Line",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 32,
+            "type": "Circle",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 33,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                30,
+                32
+            ],
+            "sign": 1
+        },
+        {
+            "id": 34,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                33
+            ]
+        },
+        {
+            "id": 35,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                2,
+                34
+            ]
+        },
+        {
+            "id": 36,
+            "type": "Line",
+            "parentIds": [
+                2,
+                35
+            ]
+        },
+        {
+            "id": 37,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                12,
+                36
+            ],
+            "sign": 1
+        },
+        {
+            "id": 38,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                37,
+                3
+            ]
+        },
+        {
+            "id": 39,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                37,
+                4
+            ]
+        },
+        {
+            "id": 40,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                4,
+                39
+            ],
+            "sign": -1
+        },
+        {
+            "id": 41,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                3,
+                38
+            ],
+            "sign": 1
+        },
+        {
+            "id": 42,
+            "type": "Circle",
+            "parentIds": [
+                37,
+                40
+            ]
+        },
+        {
+            "id": 43,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                37,
+                3
+            ]
+        },
+        {
+            "id": 44,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                37,
+                4
+            ]
+        },
+        {
+            "id": 45,
+            "type": "Angle",
+            "parentIds": [
+                41,
+                1,
+                40
+            ]
+        },
+        {
+            "id": 46,
+            "type": "Region",
+            "pointIds": [
+                25,
+                27,
+                23
+            ]
+        },
+        {
+            "id": 47,
+            "type": "Region",
+            "pointIds": [
+                41,
+                27,
+                40
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {
+            "label": "A",
+            "labelVisible": true,
+            "labelOffsetX": -13.0,
+            "labelOffsetY": -19.0
+        },
+        "1": {
+            "label": "B",
+            "labelVisible": true,
+            "labelOffsetX": -27.0,
+            "labelOffsetY": 8.0
+        },
+        "2": {
+            "label": "C",
+            "labelVisible": true,
+            "labelOffsetX": -4.0,
+            "labelOffsetY": 25.0
+        },
+        "3": {
+            "color": "purple"
+        },
+        "4": {
+        },
+        "5": {
+            "inMeasurementTable": true
+        },
+        "6": {
+            "visible": false
+        },
+        "7": {
+            "visible": false
+        },
+        "8": {
+            "visible": false
+        },
+        "9": {
+            "visible": false
+        },
+        "10": {
+            "visible": false
+        },
+        "11": {
+            "visible": false
+        },
+        "12": {
+            "visible": false
+        },
+        "13": {
+            "visible": false
+        },
+        "14": {
+            "visible": false
+        },
+        "15": {
+            "visible": false
+        },
+        "16": {
+            "visible": false
+        },
+        "17": {
+            "visible": false
+        },
+        "18": {
+            "visible": false
+        },
+        "19": {
+            "visible": false
+        },
+        "20": {
+            "visible": false
+        },
+        "21": {
+        },
+        "22": {
+            "visible": false
+        },
+        "23": {
+            "label": "R",
+            "labelVisible": true,
+            "labelOffsetX": -16.0,
+            "labelOffsetY": -5.0
+        },
+        "24": {
+        },
+        "25": {
+            "label": "P",
+            "labelVisible": true,
+            "labelOffsetX": 9.0,
+            "labelOffsetY": 31.0
+        },
+        "26": {
+            "visible": false
+        },
+        "27": {
+            "label": "Q",
+            "labelVisible": true,
+            "labelOffsetX": 2.0,
+            "labelOffsetY": -8.0
+        },
+        "28": {
+        },
+        "29": {
+            "visible": false
+        },
+        "30": {
+            "visible": false
+        },
+        "31": {
+            "visible": false
+        },
+        "32": {
+            "visible": false
+        },
+        "33": {
+            "visible": false
+        },
+        "34": {
+            "visible": false
+        },
+        "35": {
+            "visible": false
+        },
+        "36": {
+            "visible": false
+        },
+        "37": {
+        },
+        "38": {
+            "visible": false
+        },
+        "39": {
+            "visible": false
+        },
+        "40": {
+            "label": "X",
+            "labelVisible": true,
+            "labelOffsetX": 7.0,
+            "labelOffsetY": 26.0
+        },
+        "41": {
+            "label": "Y",
+            "labelVisible": true,
+            "labelOffsetX": -5.0,
+            "labelOffsetY": -15.0
+        },
+        "42": {
+        },
+        "43": {
+            "strokeStyle": "dashed"
+        },
+        "44": {
+            "strokeStyle": "dashed"
+        },
+        "45": {
+            "inMeasurementTable": true,
+            "color": "green"
+        },
+        "46": {
+            "color": "red"
+        },
+        "47": {
+            "inMeasurementTable": true,
+            "color": "yellow"
+        }
+    }
+}

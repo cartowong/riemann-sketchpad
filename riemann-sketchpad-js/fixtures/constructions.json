@@ -1,0 +1,176 @@
+{
+    "appName": "RiemannSketchpad",
+    "version": "1.1.0",
+    "model": "riemann",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": 0.6188527477552761,
+            "y": 0.30942637387763805,
+            "z": 0.7219948723811553
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": -0.40561610125071507,
+            "y": 0.5070201265633938,
+            "z": 0.7605301898450908
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "x": 0.10088665446106367,
+            "y": -0.5044332723053183,
+            "z": 0.8575365629190411
+        },
+        {
+            "id": 3,
+            "type": "FreePoint",
+            "x": 0.211999576001272,
+            "y": 0.741998516004452,
+            "z": 0.635998728003816
+        },
+        {
+            "id": 4,
+            "type": "Line",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 5,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 6,
+            "type": "Midpoint",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 7,
+            "type": "Midpoint",
+            "parentIds": [
+                0,
+                2
+            ]
+        },
+        {
+            "id": 8,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                2,
+                4
+            ]
+        },
+        {
+            "id": 9,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                3,
+                5
+            ]
+        },
+        {
+            "id": 10,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                0,
+                4
+            ]
+        },
+        {
+            "id": 11,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                2,
+                4
+            ]
+        },
+        {
+            "id": 12,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                3,
+                5
+            ]
+        },
+        {
+            "id": 13,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                0,
+                4
+            ]
+        },
+        {
+            "id": 14,
+            "type": "FreePointOnLine",
+            "parentIds": [
+                4
+            ],
+            "t": 0.7
+        },
+        {
+            "id": 15,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                14,
+                4
+            ]
+        },
+        {
+            "id": 16,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                6,
+                11
+            ]
+        },
+        {
+            "id": 17,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                6,
+                11
+            ]
+        },
+        {
+            "id": 18,
+            "type": "Midpoint",
+            "parentIds": [
+                8,
+                2
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {},
+        "1": {},
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {},
+        "10": {},
+        "11": {},
+        "12": {},
+        "13": {},
+        "14": {},
+        "15": {},
+        "16": {},
+        "17": {},
+        "18": {}
+    }
+}

@@ -1,22 +1,23 @@
 # Riemann Sketchpad — Handoff Document
 
-**Date:** 2026-11-26
+**Date:** 2026-12-05
 **Branch:** `main`
 
 ## Current State
 
-- **Build:** `./gradlew test` passes (124 tests green, including SVG golden-file and PDF export tests). `build.gradle.kts` extracts version from `Main.kt`.
+- **Build:** `./gradlew test` passes (130 tests green, including SVG golden-file, PDF export and riemann-sketchpad-js fixture golden tests). `build.gradle.kts` extracts version from `Main.kt`.
 - **Code:** Both checkpoints complete. Full application (`geometry/`, `model/`, `persistence/`, `ui/`, `export/`) implemented.
 - **Git:** Repository initialized. `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **CI:** GitHub Actions `ci.yml` for running tests on PRs. `release.yml` builds macOS (.dmg) and Windows (.msi) installers on `v*` tag push.
 
-## Planned Sub-project: riemann-sketchpad-js
+## Sub-project: riemann-sketchpad-js
 
-A TypeScript library that shows saved diagrams on web pages as inline SVG, modelled on `euclid-sketchpad-js` in the Euclid Sketchpad repository. Its interactive mode adds Azimuth and Elevation sliders to point dragging.
+A zero-dependency TypeScript library in `riemann-sketchpad-js/` that shows saved diagrams on web pages as inline SVG (`<riemann-diagram>` element and `RiemannSketchpad.render`), modelled on `euclid-sketchpad-js` in the Euclid Sketchpad repository. Its interactive mode adds Azimuth and Elevation sliders to point dragging.
 
-- **Status:** design complete and agreed, nothing implemented.
-- **Design:** `riemann-sketchpad-js/docs/SPEC.md`. Its §12 gives the build order, starting with a Kotlin golden test and shared fixtures.
+- **Status:** implemented and tested (`npm test` and `npm run build` in `riemann-sketchpad-js/`), not yet released or published.
+- **Docs:** `riemann-sketchpad-js/docs/SPEC.md` (design), `riemann-sketchpad-js/docs/HANDOFF.md` (state), `riemann-sketchpad-js/README.md`. Demo page in `docs/riemann-sketchpad-js/`, refreshed with `npm run update-demo`.
+- **Shared data:** `riemann-sketchpad-js/fixtures/` and `fixtures/golden/`, checked by the Kotlin `FixtureGoldenTest` and the JS parity test. CI: `.github/workflows/js.yml`; `ci.yml` skips JS-only changes.
 - **Deliberate differences from the app:** segments are split at the silhouette, and the sphere disk gets a thin outline.
 
 ## Planned Package Structure
@@ -83,6 +84,7 @@ src/test/kotlin/riemannsketchpad/
   persistence/
     DiagramSerializerTest.kt
     ConstructionSerializerTest.kt
+    FixtureGoldenTest.kt             # Goldens for riemann-sketchpad-js (riemann-sketchpad-js/fixtures/golden/)
   export/
     ExportTestDiagrams.kt          # Programmatic diagrams shared by export tests
     SvgExportSnapshotTest.kt       # Golden-file comparison (src/test/resources/export/svg/)

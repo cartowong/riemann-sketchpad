@@ -1,6 +1,6 @@
 # riemann-sketchpad-js — Specification
 
-**Status: design complete and agreed, nothing implemented.** Build in the order given in §12.
+**Status: implemented (all of §12), not yet released.**
 
 The design for a JavaScript library that renders Riemann Sketchpad diagram files on web pages. Paths starting with `src/` or `docs/` refer to the main project at the repository root; other paths are relative to `riemann-sketchpad-js/`.
 
@@ -191,11 +191,11 @@ Objects that are hidden, locked or undefined are skipped.
 | Stroke width | thin 1, normal 2, thick 3 |
 | Dash pattern | `6 4` |
 | Back-face opacity | 0.3 |
-| Grid | `#D9D9D9` at 0.5px; back half at opacity 0.15 |
+| Grid | `#D9D9D9` at 0.5px; back half at opacity 0.15, always drawn |
 
 Point radii, stroke widths, dash lengths, angle arc radii, label offsets and the label font size are fixed CSS pixel values however large the diagram is drawn.
 
-Without `back-face`, anything on the back hemisphere is not drawn. With it, back-hemisphere parts are drawn at the back-face opacity.
+Without `back-face`, objects on the back hemisphere are not drawn. As in the app, the grid is not affected: its back half always shows. With it, back-hemisphere parts are drawn at the back-face opacity.
 
 ### 9.3 Geodesics and circles
 

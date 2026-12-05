@@ -1,0 +1,39 @@
+{
+  "name": "riemann-sketchpad-js",
+  "version": "1.0.0",
+  "description": "Show Riemann Sketchpad diagrams on web pages as inline SVG, static or with draggable points.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/riemann-sketchpad.js",
+  "module": "./dist/riemann-sketchpad.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/riemann-sketchpad.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cartowong/riemann-sketchpad.git",
+    "directory": "riemann-sketchpad-js"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc --noEmit && tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "update-demo": "npm run build && cp dist/riemann-sketchpad.min.js ../docs/riemann-sketchpad-js/riemann-sketchpad.min.js",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.25.0",
+    "happy-dom": "^18.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}
