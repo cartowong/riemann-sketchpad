@@ -1,6 +1,6 @@
 # riemann-sketchpad-js — Specification
 
-**Status: design in progress, nothing implemented.** Sections 1–8 record the decisions agreed so far. Section 9 lists what is still open. Do not start implementing until section 9 is empty.
+**Status: design complete and agreed, nothing implemented.** Build in the order given in §12.
 
 The design for a JavaScript library that renders Riemann Sketchpad diagram files on web pages. Paths starting with `src/` or `docs/` refer to the main project at the repository root; other paths are relative to `riemann-sketchpad-js/`.
 
@@ -21,6 +21,8 @@ The library is modelled on `euclid-sketchpad-js`, the equivalent library in the 
 - Pan and zoom.
 - A reader-facing toggle for the back face or the grid.
 - An option to hide the sliders in interactive mode.
+- Keyboard dragging of points.
+- Geodesic edges and silhouette splitting for regions (§9.4).
 
 ## 2. Project
 
@@ -64,6 +66,12 @@ Everything that is not specific to the sphere is copied from the Euclid library.
 
 There is no `bounds` attribute (§5).
 
+`azimuth` and `elevation` are initial values only:
+
+- Moving a slider does not rewrite the attributes.
+- Changing an attribute from script moves the camera and the sliders.
+- Out-of-range values, from attributes or `setView`, are clamped to the ranges above. A non-numeric value is treated as 0 with a console warning. Neither is an error.
+
 As in the Euclid library:
 
 - Inline data: a child `<script type="application/json">` is used when `src` is absent.
@@ -75,7 +83,7 @@ As in the Euclid library:
 
 | Member | Behaviour |
 |---|---|
-| `reset()` | Restores the saved point positions and the initial camera. |
+| `reset()` | Restores the saved point positions and the camera given by the current `azimuth` and `elevation` attributes. |
 | `setView(azimuth, elevation)` | Sets the camera, in degrees. |
 | `load` event | Fired when the diagram has rendered. |
 | `change` event | Fired while a point is dragged. `detail = { id, x, y, z }`, the point's position on the unit sphere. |
@@ -116,13 +124,15 @@ Validation follows the Euclid library's rules, against `appName === "RiemannSket
 
 ## 5. Frame and sizing
 
-The frame is always the whole sphere disk plus a small margin, so the diagram is square. It is not fitted to the objects, because the reader can rotate the sphere.
+The frame is always the whole sphere disk plus a fixed margin of 20 CSS pixels on every side (the app's canvas margin), so the diagram is square. It is not fitted to the objects, because the reader can rotate the sphere.
 
 - **Only `width`, or only `height`:** the other dimension equals it.
 - **Both:** the disk is centred in the box.
 - **Neither:** the diagram fills the width of its container.
 
 `width` and `height` are maximums: the diagram shrinks with a narrower container and stays square.
+
+Labels may extend into the margin. They are not clipped at the disk edge.
 
 ## 6. Camera and sliders
 
@@ -131,7 +141,8 @@ The frame is always the whole sphere disk plus a small margin, so the diagram is
   - Azimuth: −180 to 180. Elevation: −90 to 90. Integer-degree steps.
   - Labels read `Azimuth: 30°` and `Elevation: -10°`, as in the app.
 - The sliders are always shown in interactive mode and never in static mode.
-- Moving a slider re-renders the view and fires the `view` event.
+- The view updates live while a slider is dragged (on every `input` event), and each update fires the `view` event.
+- The slider row matches the diagram's width and wraps to two rows when narrow.
 
 ## 7. Point dragging
 
@@ -143,25 +154,95 @@ Enabled by `interactive`. Dragging follows the app's front-hemisphere rule.
 - **Semi-free point:** the pointer is projected onto the parent curve. If the result lands on the back hemisphere, the move is ignored and the point stays at its last valid position.
 - After each move, dependent objects are recomputed and the SVG is updated.
 
+Pointer handling is as in the Euclid library:
+
+- Pointer Events with pointer capture, so mouse, touch and pen all work.
+- Each draggable front-hemisphere point has an invisible hit circle of 12px radius and a grab cursor.
+- `touch-action: none` applies only to those hit areas, so the page still scrolls elsewhere.
+- Where hit areas overlap, the point drawn last wins.
+
 ## 8. Testing and shared data
 
 As in the Euclid library, the only link between the library and the app is data.
 
-- **Fixtures:** small hand-written diagram JSON files covering each object type, plus one real diagram if the author supplies one.
-- **Goldens:** one Kotlin test in the main project loads each fixture and writes every object's computed coordinates and defined flag to a JSON golden file, which is checked in. The JS tests load the same fixtures and compare within a tight tolerance.
+- **Fixtures:** `fixtures/*.json`.
+  - `demo.json`, copied from the author's local `custom/diagrams/demo.json` (that folder is gitignored).
+  - Hand-written fixtures for semi-free points, each of the three intersection kinds, the constructions (midpoint, reflection, perpendicular line), styles, and an antipodal degenerate case.
+- **Goldens:** `fixtures/golden/<name>.json`. One Kotlin test in the main project loads each fixture and writes every object's computed 3D coordinates and defined flag. It rewrites the files only when run with `UPDATE_GOLDENS=true`. The JS tests load the same fixtures and compare within a tight tolerance.
+- **Projection:** goldens are camera-independent. Projection and silhouette splitting are covered by JS unit tests.
 
-## 9. Open questions
+## 9. Rendering
 
-These were not yet discussed. Each needs a decision before implementation.
+Match the app's SVG export (the `SceneWalker` in `src/main/kotlin/riemannsketchpad/export/ExportRenderer.kt`) except where §9.3 and §9.5 say otherwise. Output need not be byte-identical, only visually the same.
 
-- **Rendering reference.** Whether to match the app's SVG export (`src/main/kotlin/riemannsketchpad/export/ExportRenderer.kt`), including pass order and style values.
-- **Silhouette splitting.** How geodesics, circles and grid lines are split into front and back arcs.
-- **Regions.** Whether to keep the app's simple opacity rule or split regions at the silhouette.
-- **Angles.** Arc rendering and behaviour when the vertex is on the back hemisphere.
-- **Labels.** Anchors, offsets, font, and behaviour for labels of back-hemisphere objects.
-- **Sphere outline and shading.** How the disk itself is drawn.
-- **Margin size** around the disk (§5).
-- **Geometry rules** per object type, tolerances, and antipodal handling.
-- **Pointer details.** Hit area, cursor, and touch behaviour.
-- **Accessibility** beyond `role="img"` and native slider keyboard support.
-- **Fixture list** and golden file layout.
+### 9.1 Pass order
+
+1. Grid 2. Regions 3. Angles 4. Geodesics and circles 5. Points 6. Labels
+
+Objects that are hidden, locked or undefined are skipped.
+
+### 9.2 Style values
+
+| Name | Values |
+|---|---|
+| Colour | black `#000000`, brown `#795548`, green `#4CAF50`, purple `#9C27B0`, red `#F44336`, yellow `#FFEB3B` |
+| Point radius | small 3, medium 4, large 6 |
+| Angle arc radius | small 20, medium 25, large 30 |
+| Stroke width | thin 1, normal 2, thick 3 |
+| Dash pattern | `6 4` |
+| Back-face opacity | 0.3 |
+| Grid | `#D9D9D9` at 0.5px; back half at opacity 0.15 |
+
+Point radii, stroke widths, dash lengths, angle arc radii, label offsets and the label font size are fixed CSS pixel values however large the diagram is drawn.
+
+Without `back-face`, anything on the back hemisphere is not drawn. With it, back-hemisphere parts are drawn at the back-face opacity.
+
+### 9.3 Geodesics and circles
+
+- Lines and circles are split into front and back arcs at the silhouette, as in the app.
+- **Segments are also split at the silhouette. This is a deliberate difference from the app**, which draws a whole segment front or back by the average depth of its endpoints. With the back face hidden, the app's rule would draw the part of a segment that is behind the sphere.
+
+### 9.4 Regions and angles
+
+- **Region:** as in the app, a straight-edged polygon through the projected vertices at fill opacity 0.3, no stroke. Drawn in full if any vertex is on the front. If all vertices are on the back, it is hidden, or dimmed with `back-face`.
+- **Angle:** as in the app, a screen-space wedge of fixed pixel radius at the vertex, fill opacity 0.3, with a 1px outline in the same colour at opacity 0.7. If the vertex is on the back, it is hidden, or dimmed with `back-face`.
+
+### 9.5 Sphere disk
+
+The disk is always filled white, with a 1px `#808080` outline. The outline is not in the app, whose gray surround makes the disk visible; a web page may be white. `background` colours only the square outside the disk.
+
+### 9.6 Labels
+
+As in the app:
+
+- 12px, black, `system-ui, sans-serif`.
+- Position: the anchor's screen position plus the saved offset.
+- Anchor: the point itself; the saved position along a geodesic or around a circle; the angle's vertex; the mean of a region's projected vertices.
+- A label is drawn only when its anchor is on the front hemisphere, even with `back-face`. A region's label is drawn when any vertex is on the front.
+
+## 10. Geometry
+
+Reimplements `src/main/kotlin/riemannsketchpad/geometry/` rule for rule; see also `docs/GEOMETRY.md`. The parity goldens (§8) enforce this.
+
+- **Object types (15):** `FreePoint`, `FreePointOnLine`, `FreePointOnSegment`, `FreePointOnCircle`, `Midpoint`, `ReflectionPoint`, `Line`, `Segment`, `PerpendicularLine`, `Circle`, `Angle`, `Region`, `GeodesicGeodesicIntersection`, `GeodesicCircleIntersection`, `CircleCircleIntersection`.
+- **Tolerance:** `1e-10`.
+- **Undefined objects:** antipodal or coincident parents make an object undefined. An object with an undefined parent is undefined. Undefined objects are not drawn and reappear when the geometry allows.
+- **Intersections:** the app's `sign` branch selection, with no continuity tracking.
+
+## 11. Accessibility
+
+- The SVG has `role="img"` and a `<title>` from `alt`.
+- The sliders are native range inputs with labels, so they work from the keyboard.
+
+## 12. Build order
+
+Each step is tested before the next.
+
+1. Kotlin golden test and fixtures.
+2. Parsing, validation and geometry, checked against the goldens.
+3. Projection and static rendering.
+4. The custom element, sizing and the JS API.
+5. Point dragging and the sliders.
+6. Demo page, README, CI job.
+
+Nothing is released or published to npm until the author says so.

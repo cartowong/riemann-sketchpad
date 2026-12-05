@@ -15,8 +15,9 @@
 
 A TypeScript library that shows saved diagrams on web pages as inline SVG, modelled on `euclid-sketchpad-js` in the Euclid Sketchpad repository. Its interactive mode adds Azimuth and Elevation sliders to point dragging.
 
-- **Status:** design in progress, nothing implemented.
-- **Design:** `riemann-sketchpad-js/docs/SPEC.md`. Sections 1–8 are agreed; section 9 lists the open questions (mostly rendering details) to settle before implementing.
+- **Status:** design complete and agreed, nothing implemented.
+- **Design:** `riemann-sketchpad-js/docs/SPEC.md`. Its §12 gives the build order, starting with a Kotlin golden test and shared fixtures.
+- **Deliberate differences from the app:** segments are split at the silhouette, and the sphere disk gets a thin outline.
 
 ## Planned Package Structure
 
