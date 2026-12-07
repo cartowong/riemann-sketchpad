@@ -10,6 +10,7 @@
 - **Git:** Repository initialized. `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **CI:** GitHub Actions `ci.yml` for running tests on PRs. `release.yml` builds macOS (.dmg) and Windows (.msi) installers on `v*` tag push.
+- **Website pages planned, not built:** a Getting Started page and a Download page, with shared navigation reused from Euclid Sketchpad's site. Plans in `docs/GETTING_STARTED.md` (page text, 17 screenshots to capture, capture steps) and `docs/DOWNLOAD_PAGE.md` (page text, navigation, files to reuse). Stage diagrams for the screenshots and live figures are in `docs/getting-started/`.
 
 ## Sub-project: riemann-sketchpad-js
 
@@ -238,3 +239,15 @@ Two bugs in `HitTester.isPointInAngleSector()`: (1) `mouseAngle` used Y-up conve
 ### ~~6. PDF export not implemented yet~~ (Implemented)
 
 Implemented per `docs/SPEC.md` §12.7. SVG snapshot tests (`SvgExportSnapshotTest`) were added first, then the SVG half of `ExportRenderer` was refactored into a shared walker drawing through the internal `ExportCanvas` interface, with `SvgExportCanvas` (byte-identical to the old output) and `PdfExportCanvas` (PDFBox 3.0.8, arcs converted to cubic Béziers by `BezierArcs`) backends. PNG stays on `GeometryRenderer`. Pages are W×H points, labels use embedded DejaVu Sans (missing glyphs become `?` with a warning), metadata sets Creator `Riemann Sketchpad <version>` and Title from the file name, and headless export writes 6 files. PDFBox works within the existing jlink modules. To regenerate SVG goldens after an intended output change, run `UPDATE_GOLDENS=true ./gradlew test` and review the diff. Goldens are marked `-text` in `.gitattributes` so Windows checkouts keep LF line endings, and CI runs the tests on macOS and Windows. Silhouette-split arcs are exact half-ellipses whose large-arc flag would otherwise depend on platform `atan2` rounding; `ExportRenderer.ellipseArc()` pins it to `false` for 180° arcs (visually identical) so SVG output is the same on every OS.
+
+### 7. Default labels never reset and ignore labels in use
+
+`GeometricObjectManager.nextDefaultLabel()` hands out letters from a private `labelCounter` that is never reset: not by **File → New**, **File → Open** or undo, and not by `restore()`. It also does not look at the labels already in the diagram. So after opening a file whose points are labelled A, B, C, the **Label** tool gives the next point A (or whatever letter the counter has reached), which duplicates an existing label. Euclid Sketchpad and Poincare Sketchpad pick the first label not in use (`usedLabels` loop); the fix is to do the same here and drop `labelCounter`.
+
+**Website:** once fixed, `docs/GETTING_STARTED.md` can drop the open question about default labels and the advice to start the capture session from a fresh launch. The page text itself does not mention the bug, so it needs no change.
+
+### 8. Camera and back-face setting are not reset by File → Open or File → New
+
+The Azimuth/Elevation camera and **View → Show Back Face** keep their state when a diagram is opened or a new one started, and neither is stored in the file. This may be intended (Euclid Sketchpad does not reset its view either), but it means a diagram can open seen from an odd angle.
+
+**Website:** the capture steps in `docs/GETTING_STARTED.md` tell the user to check both sliders read 0° and the back face is hidden before every shot. If Open/New start resetting the camera, that check can be shortened to the shots that follow a camera change.
