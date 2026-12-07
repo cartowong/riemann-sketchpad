@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-06
+
+### Added
+
+- Backspace deletes the selected objects, like the Delete key. The key labeled "delete" on Mac keyboards sends Backspace, so it previously did nothing
+- `riemann-sketchpad-js`, a companion library that shows saved diagrams on web pages as inline SVG, static or with draggable points, with a demo page on the product website. Not yet published to npm
+- Product website: the hero diagram is a live, interactive `riemann-sketchpad-js` figure
+
 ## [1.1.0] - 2026-11-26
 
 ### Added
