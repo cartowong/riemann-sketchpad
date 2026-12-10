@@ -136,10 +136,9 @@ The library reads the `appName`, `version` and `model` fields that Riemann Sketc
 |---|---|
 | `appName` is not `RiemannSketchpad`, or `model` is not `riemann` | Error. |
 | Different major version | Error. |
-| Same major version, same or older minor version | Rendered. |
-| Same major version, newer minor version | Rendered, with a console warning. If the file uses an object type or style the library does not know, it is an error: update the library. |
+| Same major version, any minor version | Rendered. If the file uses an object type or style the library does not know, it is an error: update the library. |
 
-Version 1.0.0 understands files up to Riemann Sketchpad format 1.1. The file does not store the camera, so the view always comes from the attributes.
+Version 1.0.0 reads files saved by Riemann Sketchpad 1.x. The file does not store the camera, so the view always comes from the attributes.
 
 ## What is drawn
 
