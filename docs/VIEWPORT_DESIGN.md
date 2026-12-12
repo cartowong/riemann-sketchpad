@@ -1,6 +1,6 @@
 # Riemann Sketchpad 2.0.0: Saved and Exported View Design
 
-**Status:** Agreed 2026-12-12, not yet implemented.
+**Status:** Agreed 2026-12-12, implemented in 2.0.0.
 
 ## Concepts
 
