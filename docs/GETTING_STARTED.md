@@ -286,7 +286,7 @@ For whoever builds the page from Euclid's: these are deliberate, and come from t
 
 ## Stage files
 
-All in `docs/getting-started/`. Each is a diagram the app can open with **File → Open**, so any screenshot can be retaken from a known state. They declare version `1.1.0` (the app is 1.2.0; the format did not change), because riemann-sketchpad-js reads files up to 1.1 without a console warning.
+All in `docs/getting-started/`. Each is a diagram the app can open with **File → Open**, so any screenshot can be retaken from a known state. They declare version `1.1.0` (the app is 1.2.1; the format did not change), because riemann-sketchpad-js reads files up to 1.1 without a console warning.
 
 The main triangle is placed symmetrically about the centre of the default view: its circumcentre is the point facing the viewer, (0, 0, 1). A = (−0.5, −0.2887, 0.8165) and B = (0.5, −0.2887, 0.8165), so AB is 60° of arc. C is `CircleCircleIntersection` with `sign: 1`, which is the upper crossing, at (0, 0.5774, 0.8165). Every point used in the page is on the front of the sphere in the default view.
 
