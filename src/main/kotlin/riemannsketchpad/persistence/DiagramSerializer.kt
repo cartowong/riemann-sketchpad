@@ -41,10 +41,14 @@ data class SerializedMetadata(
 )
 
 @Serializable
+data class SerializedViewport(val azimuth: Double, val elevation: Double)
+
+@Serializable
 data class SerializedDiagram(
     val appName: String,
     val version: String,
     val model: String,
+    val viewport: SerializedViewport? = null,
     val objects: List<SerializedObject>,
     val metadata: Map<String, SerializedMetadata>
 )
@@ -61,40 +65,35 @@ object DiagramSerializer {
         prettyPrint = true
     }
 
-    fun serialize(manager: GeometricObjectManager): String {
+    fun serialize(manager: GeometricObjectManager, azimuth: Double, elevation: Double): String {
         val objs = manager.getObjects().values.map { serializeObject(it) }
         val metas = manager.getMetadata().mapKeys { it.key.toString() }.mapValues { serializeMetadata(it.value) }
         val diagram = SerializedDiagram(
             appName = APP_NAME,
             version = APP_VERSION,
             model = "riemann",
+            viewport = SerializedViewport(azimuth, elevation),
             objects = objs,
             metadata = metas
         )
         return json.encodeToString(diagram)
     }
 
-    fun deserialize(jsonStr: String, manager: GeometricObjectManager) {
-        val diagram = json.decodeFromString<SerializedDiagram>(jsonStr)
-
-        // Validate app name
-        if (diagram.appName != APP_NAME) {
-            throw IncompatibleAppNameException(diagram.appName)
+    /** Parses and validates a diagram file, including its required viewport, without touching any manager. */
+    fun parse(jsonStr: String): SerializedDiagram {
+        val diagram = parseDiagram(jsonStr)
+        // kotlinx decodes the string "10" as a Double, so the raw values are checked too.
+        val raw = Json.parseToJsonElement(jsonStr).jsonObject["viewport"]?.jsonObject
+        require(raw != null && listOf("azimuth", "elevation").all { (raw[it] as? JsonPrimitive)?.isString == false }) {
+            "Missing viewport, or a viewport value that is not a number"
         }
+        val view = diagram.viewport!!
+        require(view.azimuth in -180.0..180.0) { "Azimuth out of range: ${view.azimuth}" }
+        require(view.elevation in -90.0..90.0) { "Elevation out of range: ${view.elevation}" }
+        return diagram
+    }
 
-        // Validate version (major version must match)
-        val fileMajor = diagram.version.split(".").firstOrNull()?.toIntOrNull() ?: 0
-        val appMajor = APP_VERSION.split(".").firstOrNull()?.toIntOrNull() ?: 0
-        if (fileMajor != appMajor) {
-            throw IncompatibleVersionException(diagram.version, APP_VERSION)
-        }
-
-        // Validate model
-        if (diagram.model != "riemann") {
-            throw IllegalArgumentException("Unsupported model: ${diagram.model}")
-        }
-
-        // Deserialize objects in ID order
+    fun load(diagram: SerializedDiagram, manager: GeometricObjectManager) {
         val sortedObjs = diagram.objects.sortedBy { it.id }
         for (sObj in sortedObjs) {
             val obj = deserializeObject(sObj)
@@ -106,6 +105,14 @@ object DiagramSerializer {
         manager.recomputeAll()
     }
 
+    /** Parses [jsonStr], loads it into [manager] and returns the saved view. */
+    fun deserialize(jsonStr: String, manager: GeometricObjectManager): SerializedViewport {
+        val diagram = parse(jsonStr)
+        load(diagram, manager)
+        return diagram.viewport!!
+    }
+
+    /** Validates everything except the viewport, which constructions do not have. */
     fun parseDiagram(jsonStr: String): SerializedDiagram {
         val diagram = json.decodeFromString<SerializedDiagram>(jsonStr)
         if (diagram.appName != APP_NAME) throw IncompatibleAppNameException(diagram.appName)

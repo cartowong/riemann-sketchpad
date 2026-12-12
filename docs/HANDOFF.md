@@ -1,22 +1,23 @@
 # Riemann Sketchpad — Handoff Document
 
-**Date:** 2026-12-11
-**Branch:** `main`
+**Date:** 2026-12-12
+**Branch:** `saved-view-2.0`
 
 ## Current State
 
-- **Build:** `./gradlew test` passes (134 tests green, including SVG golden-file, PDF export and riemann-sketchpad-js fixture golden tests). `build.gradle.kts` extracts version from `Main.kt`.
+- **Build:** `./gradlew test` passes (145 tests green, including SVG golden-file, PDF export and riemann-sketchpad-js fixture golden tests). `build.gradle.kts` extracts version from `Main.kt`.
 - **Code:** Both checkpoints complete. Full application (`geometry/`, `model/`, `persistence/`, `ui/`, `export/`) implemented.
 - **Git:** Repository initialized. `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **CI:** GitHub Actions `ci.yml` for running tests on PRs. `release.yml` builds macOS (.dmg) and Windows (.msi) installers on `v*` tag push.
+- **Version 2.0.0 (saved view):** implemented per `docs/VIEWPORT_DESIGN.md`, released as v2.0.0. Diagram files carry a required `"viewport": {azimuth, elevation}`; File → Open applies it; headless `--export` renders from it; riemann-sketchpad-js uses it as the starting view. Version 2 rejects 1.x diagram and construction files. All project JSON files are upgraded to 2.0.0 with view 0/0.
 - **Website pages planned, not built:** a Getting Started page and a Download page, with shared navigation reused from Euclid Sketchpad's site. Plans in `docs/GETTING_STARTED.md` (page text, 17 screenshots to capture, capture steps) and `docs/DOWNLOAD_PAGE.md` (page text, navigation, files to reuse). Stage diagrams for the screenshots and live figures are in `docs/getting-started/`.
 
 ## Sub-project: riemann-sketchpad-js
 
 A zero-dependency TypeScript library in `riemann-sketchpad-js/` that shows saved diagrams on web pages as inline SVG (`<riemann-diagram>` element and `RiemannSketchpad.render`), modelled on `euclid-sketchpad-js` in the Euclid Sketchpad repository. Its interactive mode adds Azimuth and Elevation sliders to point dragging.
 
-- **Status:** implemented and tested (`npm test` and `npm run build` in `riemann-sketchpad-js/`), not yet released or published.
+- **Status:** implemented and tested (`npm test` and `npm run build` in `riemann-sketchpad-js/`), not yet released or published. Reads file major version 2 only and starts from the file's `viewport` unless `azimuth`/`elevation` are set.
 - **Docs:** `riemann-sketchpad-js/docs/SPEC.md` (design), `riemann-sketchpad-js/docs/HANDOFF.md` (state), `riemann-sketchpad-js/README.md`. Demo page in `docs/riemann-sketchpad-js/`, refreshed with `npm run update-demo`.
 - **Shared data:** `riemann-sketchpad-js/fixtures/` and `fixtures/golden/`, checked by the Kotlin `FixtureGoldenTest` and the JS parity test. CI: `.github/workflows/js.yml`; `ci.yml` skips JS-only changes.
 - **Deliberate differences from the app:** segments are split at the silhouette, and the sphere disk gets a thin outline.
@@ -43,6 +44,7 @@ src/main/kotlin/riemannsketchpad/
     StyleSettings.kt               # Application-level default styles per object category
     StyleUtils.kt                  # Shared color/size/thickness maps
     UndoManager.kt                 # Snapshot-based undo/redo
+    ViewState.kt                   # Camera view + view-changed flag (unsaved-changes prompt)
     ConstructionRecorder.kt        # Recording lifecycle
     ConstructionApplicator.kt      # Apply constructions with ID remapping
   persistence/
@@ -175,6 +177,7 @@ The implementation is split into two checkpoints at a clean architectural bounda
 - **3D Cartesian coordinates.** Points store `(x, y, z)` rather than 2D coordinates. No singularities (unlike spherical coordinates). Spherical distance: `arccos(P · Q)`.
 - **Orthographic projection.** "Looking at a globe" view. The visible hemisphere projects to the disk on screen. Geodesics project to elliptical arcs. The silhouette is the boundary circle.
 - **Camera orientation via azimuth/elevation.** Two sliders plus Space+Drag control the view rotation. Azimuth: -180° to +180° (horizontal rotation around Y-axis). Elevation: -90° to +90° (vertical tilt). Default Front view: looking along -Z.
+- **The view is saved, but not undoable (2.0.0).** `DiagramSerializer.serialize(manager, azimuth, elevation)` writes `viewport`; `SerializedDiagram.viewport` is nullable so construction files (same class) omit it. `DiagramSerializer.parse()` validates a diagram file fully (including viewport presence, numeric type and range) before `SketchpadApp.doOpen` clears the current diagram, then `load()` fills the manager. `ViewState` (in `SphereCanvasPane`) sets a changed flag only on a real value change; Save, Open and New clear it, and the unsaved-changes prompts check it alongside `UndoManager`.
 - **Poles on Y-axis.** North pole at (0, 1, 0), south pole at (0, -1, 0). X→screen-right, Y→screen-up in the default Front view. Grid meridians run pole-to-pole; parallels are circles of constant latitude.
 - **No Ray tool.** A ray on the sphere is a degenerate concept (great circle minus one point). 8 toolbar buttons instead of 9. `GeodesicTool` has two sub-modes: `LINE` and `SEGMENT`.
 - **No Transformation menu.** Mobius translations and rotations are specific to the hyperbolic plane. The camera rotation sliders provide the equivalent navigation for the sphere.
@@ -246,8 +249,10 @@ Implemented per `docs/SPEC.md` §12.7. SVG snapshot tests (`SvgExportSnapshotTes
 
 **Website:** `docs/GETTING_STARTED.md` can now drop the open question about default labels and the advice to start the capture session from a fresh launch. The page text itself does not mention the bug, so it needs no change.
 
-### ~~8. Camera and back-face setting are not reset by File → Open or File → New~~ (Fixed)
+### ~~8. Camera and back-face setting are not reset by File → Open or File → New~~ (Fixed; superseded in 2.0.0)
 
 The Azimuth/Elevation camera and **View → Show Back Face** kept their state when a diagram was opened or a new one started, and neither is stored in the file, so a diagram could open seen from an odd angle. Fixed by `SketchpadApp.resetView()`, which **File → New** and a successful **File → Open** call to return the camera to the Front view (azimuth 0°, elevation 0°) and hide the back face. The grid setting is left as it is. A failed Open leaves the view unchanged.
 
-**Website:** the capture steps in `docs/GETTING_STARTED.md` tell the user to check both sliders read 0° and the back face is hidden before every shot. That check can now be shortened to the shots that follow a camera change.
+In 2.0.0 the view is stored in the file, so **File → Open** applies the file's saved view instead of 0/0 (**File → New** still goes to 0/0). `resetView()` became `applyView(azimuth, elevation)`.
+
+**Website:** done — the capture steps in `docs/GETTING_STARTED.md` now ask for the check only after a shot that turns the sphere.

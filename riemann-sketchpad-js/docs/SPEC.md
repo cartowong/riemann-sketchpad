@@ -57,8 +57,8 @@ Everything that is not specific to the sphere is copied from the Euclid library.
 | `src` | URL | Diagram JSON, fetched. |
 | `width`, `height` | CSS pixels | Maximum size (§5). |
 | `interactive` | boolean | Enables point dragging and shows the sliders. Static is the default. |
-| `azimuth` | degrees, −180 to 180 | Initial camera azimuth. Default 0. Applies in static mode too. |
-| `elevation` | degrees, −90 to 90 | Initial camera elevation. Default 0. Applies in static mode too. |
+| `azimuth` | degrees, −180 to 180 | Initial camera azimuth. Default: the file's `viewport.azimuth`. Applies in static mode too. |
+| `elevation` | degrees, −90 to 90 | Initial camera elevation. Default: the file's `viewport.elevation`. Applies in static mode too. |
 | `no-grid` | boolean | Hides the grid. The grid (meridians and parallels) is drawn by default, as in the app. |
 | `back-face` | boolean | Draws objects on the back hemisphere at 0.3 opacity. Hidden by default, as in the app. |
 | `background` | CSS colour | Background fill. Transparent by default. |
@@ -66,10 +66,10 @@ Everything that is not specific to the sphere is copied from the Euclid library.
 
 There is no `bounds` attribute (§5).
 
-`azimuth` and `elevation` are initial values only:
+`azimuth` and `elevation` are initial values only. The starting view is the file's `viewport`, with each attribute or option replacing its own angle when set:
 
 - Moving a slider does not rewrite the attributes.
-- Changing an attribute from script moves the camera and the sliders.
+- Changing an attribute from script moves the camera and the sliders. Removing one returns that angle to the file's value.
 - Out-of-range values, from attributes or `setView`, are clamped to the ranges above. A non-numeric value is treated as 0 with a console warning. Neither is an error.
 
 As in the Euclid library:
@@ -83,7 +83,7 @@ As in the Euclid library:
 
 | Member | Behaviour |
 |---|---|
-| `reset()` | Restores the saved point positions and the camera given by the current `azimuth` and `elevation` attributes. |
+| `reset()` | Restores the saved point positions and the starting view: the current `azimuth` and `elevation` attributes where set, else the file's `viewport`. |
 | `setView(azimuth, elevation)` | Sets the camera, in degrees. |
 | `load` event | Fired when the diagram has rendered. |
 | `change` event | Fired while a point is dragged. `detail = { id, x, y, z }`, the point's position on the unit sphere. |
@@ -109,15 +109,16 @@ Source of truth: `src/main/kotlin/riemannsketchpad/persistence/DiagramSerializer
 
 - The file carries `appName: "RiemannSketchpad"`, a `version`, and `"model": "riemann"`.
 - Point coordinates are `(x, y, z)` on the unit sphere.
-- **The file does not store the camera.** Azimuth and elevation come only from the attributes in §3.1.
+- **The file stores the camera** as `"viewport": { "azimuth", "elevation" }` in degrees, both required numbers (azimuth −180 to 180, elevation −90 to 90). It is the starting view; attributes override it per value (§3.1).
 
-Validation follows the Euclid library's rules, against `appName === "RiemannSketchpad"`. Library 1.0.0 reads 1.x files; the minor version is not checked.
+Validation follows the Euclid library's rules, against `appName === "RiemannSketchpad"`. Library 1.0.0 reads 2.x files and rejects 1.x; the minor version is not checked.
 
 | Condition | Result |
 |---|---|
 | `appName` or `version` missing, or `version` not parseable | Error |
 | `appName` is not `RiemannSketchpad` | Error |
-| Major version differs from the supported major | Error |
+| Major version differs from the supported major (2) | Error |
+| `viewport` missing, not an object, or an angle not a number in range | Error |
 | Same major, any minor | Render |
 | Unknown object `type` or unknown style value | Error, whatever the version |
 

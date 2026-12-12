@@ -65,7 +65,7 @@ class ConstructionSerializerTest {
         // Create a construction with a GeodesicGeodesicIntersection as input
         val json = """{
             "appName": "RiemannSketchpad",
-            "version": "1.0.0",
+            "version": "2.0.0",
             "model": "riemann",
             "objects": [
                 {"id": 0, "type": "GeodesicGeodesicIntersection", "parentIds": [10, 20], "sign": 1}
@@ -78,7 +78,7 @@ class ConstructionSerializerTest {
 
     @Test
     fun `loadConstruction rejects wrong model`() {
-        val json = """{"appName":"RiemannSketchpad","version":"1.0.0","model":"poincare","objects":[],"metadata":{}}"""
+        val json = """{"appName":"RiemannSketchpad","version":"2.0.0","model":"poincare","objects":[],"metadata":{}}"""
         assertThrows(IllegalArgumentException::class.java) {
             ConstructionSerializer.loadConstruction(json, "test.json")
         }
@@ -88,7 +88,7 @@ class ConstructionSerializerTest {
     fun `loadConstruction identifies geodesic input types`() {
         val json = """{
             "appName": "RiemannSketchpad",
-            "version": "1.0.0",
+            "version": "2.0.0",
             "model": "riemann",
             "objects": [
                 {"id": 0, "type": "FreePoint", "x": 1.0, "y": 0.0, "z": 0.0},
@@ -98,5 +98,22 @@ class ConstructionSerializerTest {
         }"""
         val loaded = ConstructionSerializer.loadConstruction(json, "test.json")
         assertEquals(listOf("Point", "Line"), loaded.inputTypes)
+    }
+
+    @Test
+    fun `saveConstruction output has no viewport`() {
+        val mgr = GeometricObjectManager()
+        mgr.addObject(FreePoint(0, 1.0, 0.0, 0.0), ObjectMetadata(isInput = true))
+        assertFalse(ConstructionSerializer.saveConstruction(mgr).contains("viewport"))
+    }
+
+    @Test
+    fun `loadConstruction rejects 1x files and needs no viewport`() {
+        val old = """{"appName":"RiemannSketchpad","version":"1.2.1","model":"riemann","objects":[],"metadata":{}}"""
+        assertThrows(IncompatibleVersionException::class.java) {
+            ConstructionSerializer.loadConstruction(old, "old.json")
+        }
+        val current = old.replace("1.2.1", "2.3.0")
+        assertDoesNotThrow { ConstructionSerializer.loadConstruction(current, "new.json") }
     }
 }

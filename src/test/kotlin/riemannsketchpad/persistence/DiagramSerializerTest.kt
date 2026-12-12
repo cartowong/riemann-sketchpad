@@ -20,7 +20,7 @@ class DiagramSerializerTest {
         mgr.addObject(Midpoint(3, 0, 1))
         mgr.recomputeAll()
 
-        val json = DiagramSerializer.serialize(mgr)
+        val json = DiagramSerializer.serialize(mgr, 0.0, 0.0)
 
         val mgr2 = GeometricObjectManager()
         DiagramSerializer.deserialize(json, mgr2)
@@ -40,13 +40,13 @@ class DiagramSerializerTest {
     fun `serialize includes model field`() {
         val mgr = GeometricObjectManager()
         mgr.addObject(FreePoint(0, 1.0, 0.0, 0.0))
-        val json = DiagramSerializer.serialize(mgr)
+        val json = DiagramSerializer.serialize(mgr, 0.0, 0.0)
         assertTrue(json.contains("\"model\": \"riemann\"") || json.contains("\"model\":\"riemann\""))
     }
 
     @Test
     fun `deserialize rejects wrong app name`() {
-        val json = """{"appName":"OtherApp","version":"1.0.0","model":"riemann","objects":[],"metadata":{}}"""
+        val json = """{"appName":"OtherApp","version":"2.0.0","model":"riemann","viewport":{"azimuth":0.0,"elevation":0.0},"objects":[],"metadata":{}}"""
         val mgr = GeometricObjectManager()
         assertThrows(IncompatibleAppNameException::class.java) {
             DiagramSerializer.deserialize(json, mgr)
@@ -55,7 +55,7 @@ class DiagramSerializerTest {
 
     @Test
     fun `deserialize rejects wrong major version`() {
-        val json = """{"appName":"RiemannSketchpad","version":"2.0.0","model":"riemann","objects":[],"metadata":{}}"""
+        val json = """{"appName":"RiemannSketchpad","version":"1.0.0","model":"riemann","viewport":{"azimuth":0.0,"elevation":0.0},"objects":[],"metadata":{}}"""
         val mgr = GeometricObjectManager()
         assertThrows(IncompatibleVersionException::class.java) {
             DiagramSerializer.deserialize(json, mgr)
@@ -64,7 +64,7 @@ class DiagramSerializerTest {
 
     @Test
     fun `deserialize rejects wrong model`() {
-        val json = """{"appName":"RiemannSketchpad","version":"1.0.0","model":"poincare","objects":[],"metadata":{}}"""
+        val json = """{"appName":"RiemannSketchpad","version":"2.0.0","model":"poincare","viewport":{"azimuth":0.0,"elevation":0.0},"objects":[],"metadata":{}}"""
         val mgr = GeometricObjectManager()
         assertThrows(IllegalArgumentException::class.java) {
             DiagramSerializer.deserialize(json, mgr)
@@ -73,7 +73,7 @@ class DiagramSerializerTest {
 
     @Test
     fun `deserialize accepts same major version`() {
-        val json = """{"appName":"RiemannSketchpad","version":"1.5.0","model":"riemann","objects":[],"metadata":{}}"""
+        val json = """{"appName":"RiemannSketchpad","version":"2.7.0","model":"riemann","viewport":{"azimuth":0.0,"elevation":0.0},"objects":[],"metadata":{}}"""
         val mgr = GeometricObjectManager()
         assertDoesNotThrow {
             DiagramSerializer.deserialize(json, mgr)
@@ -103,7 +103,7 @@ class DiagramSerializerTest {
         mgr.addObject(FreePointOnCircle(16, 5, 0.5))
         mgr.recomputeAll()
 
-        val json = DiagramSerializer.serialize(mgr)
+        val json = DiagramSerializer.serialize(mgr, 0.0, 0.0)
         val mgr2 = GeometricObjectManager()
         DiagramSerializer.deserialize(json, mgr2)
 
@@ -128,7 +128,7 @@ class DiagramSerializerTest {
     fun `metadata style fields are preserved`() {
         val mgr = GeometricObjectManager()
         mgr.addObject(FreePoint(0, 1.0, 0.0, 0.0), ObjectMetadata(color = "red", size = "large"))
-        val json = DiagramSerializer.serialize(mgr)
+        val json = DiagramSerializer.serialize(mgr, 0.0, 0.0)
 
         val mgr2 = GeometricObjectManager()
         DiagramSerializer.deserialize(json, mgr2)
@@ -141,8 +141,9 @@ class DiagramSerializerTest {
         // Simulate an old file where angle has default "black" color
         val json = """{
             "appName": "RiemannSketchpad",
-            "version": "1.0.0",
+            "version": "2.0.0",
             "model": "riemann",
+            "viewport": {"azimuth": 0.0, "elevation": 0.0},
             "objects": [
                 {"id": 0, "type": "FreePoint", "x": 1.0, "y": 0.0, "z": 0.0},
                 {"id": 1, "type": "FreePoint", "x": 0.0, "y": 1.0, "z": 0.0},
@@ -165,8 +166,9 @@ class DiagramSerializerTest {
     fun `unknown keys in metadata are ignored`() {
         val json = """{
             "appName": "RiemannSketchpad",
-            "version": "1.0.0",
+            "version": "2.0.0",
             "model": "riemann",
+            "viewport": {"azimuth": 0.0, "elevation": 0.0},
             "objects": [{"id": 0, "type": "FreePoint", "x": 1.0, "y": 0.0, "z": 0.0}],
             "metadata": {"0": {"visible": true, "futureField": "value"}}
         }"""
@@ -174,5 +176,57 @@ class DiagramSerializerTest {
         assertDoesNotThrow {
             DiagramSerializer.deserialize(json, mgr)
         }
+    }
+
+    private fun withView(view: String?) =
+        """{"appName":"RiemannSketchpad","version":"2.0.0","model":"riemann",${view ?: ""}"objects":[],"metadata":{}}"""
+
+    private fun viewJson(az: String, el: String) = """"viewport":{"azimuth":$az,"elevation":$el},"""
+
+    @Test
+    fun `saved view round-trips unchanged`() {
+        val mgr = GeometricObjectManager()
+        mgr.addObject(FreePoint(0, 1.0, 0.0, 0.0))
+        val json = DiagramSerializer.serialize(mgr, -123.5, 47.25)
+        val view = DiagramSerializer.deserialize(json, GeometricObjectManager())
+        assertEquals(-123.5, view.azimuth, 0.0)
+        assertEquals(47.25, view.elevation, 0.0)
+    }
+
+    @Test
+    fun `viewport is written even at the default view`() {
+        assertTrue(DiagramSerializer.serialize(GeometricObjectManager(), 0.0, 0.0).contains("\"viewport\""))
+    }
+
+    @Test
+    fun `deserialize rejects missing viewport`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            DiagramSerializer.deserialize(withView(null), GeometricObjectManager())
+        }
+    }
+
+    @Test
+    fun `deserialize rejects non-number view values`() {
+        for (bad in listOf(viewJson("\"10\"", "0.0"), viewJson("0.0", "\"10\""), viewJson("null", "0.0"), viewJson("true", "0.0"))) {
+            assertThrows(Exception::class.java, { DiagramSerializer.deserialize(withView(bad), GeometricObjectManager()) }, bad)
+        }
+    }
+
+    @Test
+    fun `deserialize enforces view ranges with inclusive bounds`() {
+        for (bad in listOf(viewJson("180.1", "0"), viewJson("-180.1", "0"), viewJson("0", "90.1"), viewJson("0", "-90.1"))) {
+            assertThrows(IllegalArgumentException::class.java, { DiagramSerializer.deserialize(withView(bad), GeometricObjectManager()) }, bad)
+        }
+        for (ok in listOf(viewJson("180", "90"), viewJson("-180", "-90"))) {
+            assertDoesNotThrow { DiagramSerializer.deserialize(withView(ok), GeometricObjectManager()) }
+        }
+    }
+
+    @Test
+    fun `parse of a rejected file leaves the manager untouched`() {
+        val mgr = GeometricObjectManager()
+        mgr.addObject(FreePoint(0, 1.0, 0.0, 0.0))
+        assertThrows(IllegalArgumentException::class.java) { DiagramSerializer.parse(withView(null)) }
+        assertEquals(1, mgr.getObjects().size)
     }
 }

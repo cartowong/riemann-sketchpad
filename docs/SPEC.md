@@ -200,7 +200,7 @@ Three-column layout. Initial window size: **1440x720**. Initial divider position
 - **Left pane**: "Show hidden objects" checkbox + Object List table.
 - **Center column**: `VBox` containing the toolbar, camera sliders, and canvas pane. The canvas pane has a gray background; the sphere is rendered as a white disk centered in the available space.
 - **Right pane**: vertical `SplitPane` with Custom Constructions table (top) and Measurements table (bottom). Divider at 50%.
-- **Camera sliders**: two `Slider` controls between the toolbar and the canvas. Azimuth: `-180` to `180` degrees, default `0`. Elevation: `-90` to `90` degrees, default `0`. Labels show current values.
+- **Camera sliders**: two `Slider` controls between the toolbar and the canvas. Azimuth: `-180` to `180` degrees, default `0`. Elevation: `-90` to `90` degrees, default `0`. Labels show current values. The view (azimuth and elevation) is saved in diagram files (§11.1) but is not part of undo/redo. Changing it to a different value marks the diagram as having unsaved changes until the next Save, Open or New.
 - **Table headers**: each table ("Object List", "Custom Constructions", "Measurements") has a header row with the title left-aligned and a close button ("X") right-aligned. Clicking the close button hides that table.
 - **Pane visibility**: toggled via View menu or header close buttons. When all tables in a pane are hidden, the pane is removed from the outer `SplitPane`. When a table is shown again, its pane is re-added with default divider positions. Not persisted across sessions.
 - **Canvas resizing**: when panes are hidden or shown, or when dividers are dragged, the canvas area changes. The sphere disk automatically resizes to fill the available space (largest circle that fits with fixed margins), always centered.
@@ -442,7 +442,7 @@ Tracks the undo stack index at save time (`savedIndex`). If `currentIndex != sav
 | New | Cmd+N | Clear canvas and reset the view to Front with the back face hidden (with unsaved-changes confirmation) |
 | *(separator)* | | |
 | Save | Cmd+S | Save diagram to JSON via FileChooser |
-| Open | Cmd+O | Load diagram from JSON via FileChooser and reset the view to Front with the back face hidden (with unsaved-changes confirmation) |
+| Open | Cmd+O | Load diagram from JSON via FileChooser, turn the camera to the file's saved view and hide the back face (with unsaved-changes confirmation) |
 | *(separator)* | | |
 | Export | Cmd+E | Open export dialog |
 
@@ -625,8 +625,9 @@ JSON via kotlinx.serialization. Top-level structure:
 ```json
 {
   "appName": "RiemannSketchpad",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "model": "riemann",
+  "viewport": { "azimuth": 0.0, "elevation": 0.0 },
   "objects": [ { "id": 0, "type": "FreePoint", "x": 0.0, "y": 1.0, "z": 0.0 }, ... ],
   "metadata": { "0": { "visible": true, "label": "A", ... }, ... }
 }
@@ -634,14 +635,16 @@ JSON via kotlinx.serialization. Top-level structure:
 
 **Model field**: `"model": "riemann"` is required. Files without it or with a different model value are rejected on load.
 
+**Viewport field**: `"viewport"` holds the camera view in degrees, `azimuth` in −180..180 and `elevation` in −90..90. It is required in diagram files and always written. A diagram file without it, with a value that is not a number, or with a value out of range is rejected on load. Construction files never contain it.
+
 **SerializedObject fields**: `id`, `type` (string), `parentIds`, `x`, `y`, `z`, `t`, `theta`, `sign`, `pointIds`. Only relevant fields are populated per type.
 
 **SerializedMetadata fields**: `visible`, `label`, `labelVisible`, `labelOffsetX` (default 10), `labelOffsetY` (default -10), `inMeasurementTable`, `labelAnchorAngle`, `labelAnchorT`, `isInput`, `isLocked`, `color` (default `"black"`), `size` (default `"medium"`), `strokeStyle` (default `"solid"`), `strokeThickness` (default `"normal"`). Unknown keys are ignored on load.
 
 ### 11.2 Diagram Save/Load
 
-- **Save** (Cmd+S): serializes the full manager state via `DiagramSerializer.serialize()`. Marks undo as saved.
-- **Open** (Cmd+O): validates `model` field, clears current state, deserializes via `DiagramSerializer.deserialize()`, creates checkpoint, marks saved, resets the camera to azimuth 0° / elevation 0° and hides the back face (neither is stored in the file), rebuilds intersection cache. If the file fails to load, the view is left unchanged.
+- **Save** (Cmd+S): serializes the full manager state and the current view via `DiagramSerializer.serialize()`. Marks undo as saved and clears the view-changed flag.
+- **Open** (Cmd+O): parses the file and validates its app name, version, model and viewport before touching the current diagram, then clears current state, loads the objects, creates checkpoint, marks saved, turns the camera to the file's saved view, hides the back face (not stored in the file), clears the view-changed flag and rebuilds intersection cache. If any of those checks fails, the diagram and the view are left unchanged; an error in the objects themselves is only found after the diagram has been cleared.
 
 ### 11.3 Construction Files
 
@@ -653,7 +656,9 @@ Same JSON format as diagrams, with these differences:
 
 ### 11.4 Versioning
 
-Every JSON file includes top-level `"appName"` and `"version"` fields. The `appName` is always `"RiemannSketchpad"`. The version string follows `<major>.<minor>.<patch>` format and is set to the app's current version string (e.g. `"1.0.0"`).
+Every JSON file includes top-level `"appName"` and `"version"` fields. The `appName` is always `"RiemannSketchpad"`. The version string follows `<major>.<minor>.<patch>` format and is set to the app's current version string (e.g. `"2.0.0"`).
+
+**Version 2.0.0** added the required `viewport` field. Version 2 rejects 1.x diagram and construction files.
 
 **Constants**: `APP_NAME` and `APP_VERSION` are defined once as top-level `const val`s in `Main.kt`.
 
@@ -737,7 +742,7 @@ PNG, SVG and PDF exports share the same rendering logic:
 - **diagram.json** (required): path to a diagram file.
 - **outputDir** (optional, default `exports/`): directory for output files.
 
-Produces 6 files: `<name>_canvas.png/svg/pdf` (default 700px diameter), `<name>_custom.png/svg/pdf` (1920px diameter). All exports use white-on-gray background, no grid. If a PDF label contains characters the embedded font lacks, a warning listing them is printed to stderr.
+Produces 6 files: `<name>_canvas.png/svg/pdf` (default 700px diameter), `<name>_custom.png/svg/pdf` (1920px diameter). All exports use the view saved in the file, white-on-gray background, no grid, and include the back face. If a PDF label contains characters the embedded font lacks, a warning listing them is printed to stderr.
 
 ### 12.7 PDF Export
 
@@ -790,7 +795,7 @@ Back-face objects are visible but not interactive:
 - **View menu**: "Show Back Face" / "Hide Back Face" (Cmd+B). Default: hidden.
 - **Scope**: geometric objects only (points, geodesics, circles, angles, regions). The grid's back-face rendering is controlled independently by the grid toggle.
 - **When hidden**: back-face portions of all geometric objects are not rendered. This applies to established objects, preview objects (`renderPreviewObjects`), and tool-level previews (e.g., `GeodesicTool` back arc).
-- **Runtime only**: `showBackFace` is not saved in `.riemann` diagram files. Resets to `false` on app launch.
+- **Runtime only**: `showBackFace` is not saved in diagram files. Resets to `false` on app launch.
 - **Not undoable**: toggling does not create an undo snapshot.
 - **Export**: the export dialog has an independent "Include back face" checkbox (default: off). When unchecked, both PNG and SVG exports omit back-face portions.
 

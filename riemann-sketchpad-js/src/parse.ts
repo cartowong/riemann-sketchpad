@@ -1,7 +1,7 @@
-import type { ColorName, Diagram, Meta, ObjectDef, SizeName, StrokeStyleName, ThicknessName } from "./types";
+import type { ColorName, Diagram, Meta, ObjectDef, SizeName, StrokeStyleName, ThicknessName, Viewport } from "./types";
 
 /** The major version of the files this library reads. The minor version is not checked. */
-export const SUPPORTED_MAJOR = 1;
+export const SUPPORTED_MAJOR = 2;
 const APP_NAME = "RiemannSketchpad";
 
 export class DiagramError extends Error {}
@@ -132,6 +132,18 @@ function parseMajor(v: unknown): number {
   return Number(m[0]);
 }
 
+function parseViewport(v: unknown): Viewport {
+  if (!isRec(v)) fail('The file has no "viewport" object.');
+  const angle = (name: "azimuth" | "elevation", limit: number): number => {
+    const n = v[name];
+    if (typeof n !== "number" || !Number.isFinite(n) || Math.abs(n) > limit) {
+      fail(`viewport.${name} must be a number from -${limit} to ${limit}.`);
+    }
+    return n;
+  };
+  return { azimuth: angle("azimuth", 180), elevation: angle("elevation", 90) };
+}
+
 /** Parses and validates a diagram file. Throws DiagramError. */
 export function parseDiagram(input: unknown): Diagram {
   let data = input;
@@ -158,5 +170,6 @@ export function parseDiagram(input: unknown): Diagram {
   for (let i = 1; i < objects.length; i++) {
     if (objects[i].id === objects[i - 1].id) fail(`Object id ${objects[i].id} appears twice.`);
   }
-  return { objects };
+  const viewport = parseViewport(data.viewport);
+  return { objects, viewport };
 }

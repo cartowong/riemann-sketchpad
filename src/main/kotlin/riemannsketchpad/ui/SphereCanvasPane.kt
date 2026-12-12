@@ -32,6 +32,7 @@ class SphereCanvasPane(
 
     val azimuthProperty = SimpleDoubleProperty(0.0)
     val elevationProperty = SimpleDoubleProperty(0.0)
+    val viewState = ViewState()
 
     val selectedIds: ObservableSet<Int> = FXCollections.observableSet(mutableSetOf())
 
@@ -169,6 +170,7 @@ class SphereCanvasPane(
     }
 
     private fun onCameraChanged() {
+        viewState.set(azimuthProperty.get(), elevationProperty.get())
         viewMatrix = SphericalUtils.viewMatrix(azimuthProperty.get(), elevationProperty.get())
         updateHitTester()
         render()

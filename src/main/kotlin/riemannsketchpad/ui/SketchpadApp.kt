@@ -158,7 +158,7 @@ class SketchpadApp : Application() {
         stage.scene = scene
 
         stage.setOnCloseRequest { e ->
-            if (undoManager.hasUnsavedChanges) {
+            if (hasUnsavedChanges()) {
                 val alert = Alert(Alert.AlertType.CONFIRMATION, "You have unsaved changes. Exit anyway?")
                 val result = alert.showAndWait()
                 if (result.isEmpty || result.get() != ButtonType.OK) {
@@ -697,8 +697,10 @@ class SketchpadApp : Application() {
 
     // --- File Operations ---
 
+    private fun hasUnsavedChanges() = undoManager.hasUnsavedChanges || canvas.viewState.changed
+
     private fun doNew() {
-        if (undoManager.hasUnsavedChanges) {
+        if (hasUnsavedChanges()) {
             val alert = Alert(Alert.AlertType.CONFIRMATION, "You have unsaved changes. Create a new diagram?")
             val result = alert.showAndWait()
             if (result.isEmpty || result.get() != ButtonType.OK) return
@@ -707,7 +709,7 @@ class SketchpadApp : Application() {
         undoManager.reset()
         undoManager.checkpoint()
         undoManager.markSaved()
-        resetView()
+        applyView(0.0, 0.0)
         canvas.selectedIds.clear()
         canvas.hitTester.rebuildIntersectionCache()
         canvas.render()
@@ -716,13 +718,13 @@ class SketchpadApp : Application() {
     }
 
     /**
-     * Return the camera to the default Front view and hide the back face, so a new or
-     * opened diagram is not shown from the previous diagram's angle. Neither setting is
-     * stored in the file.
+     * Show a new or opened diagram from its own view and hide the back face. The back face is
+     * not stored in the file. Applying the view is not a user change, so the flag is cleared.
      */
-    private fun resetView() {
-        canvas.azimuthProperty.set(0.0)
-        canvas.elevationProperty.set(0.0)
+    private fun applyView(azimuth: Double, elevation: Double) {
+        canvas.azimuthProperty.set(azimuth)
+        canvas.elevationProperty.set(elevation)
+        canvas.viewState.markSaved()
         canvas.showBackFace = false
         backFaceMenuItem.text = "Show Back Face"
     }
@@ -732,13 +734,14 @@ class SketchpadApp : Application() {
         chooser.title = "Save Diagram"
         chooser.extensionFilters.add(FileChooser.ExtensionFilter("JSON Files", "*.json"))
         val file = chooser.showSaveDialog(stage) ?: return
-        val json = DiagramSerializer.serialize(manager)
+        val json = DiagramSerializer.serialize(manager, canvas.azimuthProperty.get(), canvas.elevationProperty.get())
         file.writeText(json)
         undoManager.markSaved()
+        canvas.viewState.markSaved()
     }
 
     private fun doOpen(stage: Stage) {
-        if (undoManager.hasUnsavedChanges) {
+        if (hasUnsavedChanges()) {
             val alert = Alert(Alert.AlertType.CONFIRMATION, "You have unsaved changes. Open a new diagram?")
             val result = alert.showAndWait()
             if (result.isEmpty || result.get() != ButtonType.OK) return
@@ -748,13 +751,14 @@ class SketchpadApp : Application() {
         chooser.extensionFilters.add(FileChooser.ExtensionFilter("JSON Files", "*.json"))
         val file = chooser.showOpenDialog(stage) ?: return
         try {
-            val json = file.readText()
+            val diagram = DiagramSerializer.parse(file.readText())
+            val view = diagram.viewport!!
             manager.restore(ManagerState(LinkedHashMap(), HashMap(), 0))
-            DiagramSerializer.deserialize(json, manager)
+            DiagramSerializer.load(diagram, manager)
             undoManager.reset()
             undoManager.checkpoint()
             undoManager.markSaved()
-            resetView()
+            applyView(view.azimuth, view.elevation)
             canvas.selectedIds.clear()
             canvas.hitTester.rebuildIntersectionCache()
             canvas.render()
@@ -859,7 +863,7 @@ class SketchpadApp : Application() {
                     "1" to SerializedMetadata(isInput = true),
                     "2" to SerializedMetadata(visible = true)
                 )
-                val diagram = SerializedDiagram(APP_NAME, APP_VERSION, "riemann", objects, metadata)
+                val diagram = SerializedDiagram(APP_NAME, APP_VERSION, "riemann", objects = objects, metadata = metadata)
                 LoadedConstruction("Midpoint", diagram, listOf("Point", "Point"), listOf(0, 1))
             }
             "PerpendicularLine" -> {
@@ -877,7 +881,7 @@ class SketchpadApp : Application() {
                     "3" to SerializedMetadata(isInput = true),
                     "4" to SerializedMetadata(visible = true)
                 )
-                val diagram = SerializedDiagram(APP_NAME, APP_VERSION, "riemann", objects, metadata)
+                val diagram = SerializedDiagram(APP_NAME, APP_VERSION, "riemann", objects = objects, metadata = metadata)
                 LoadedConstruction("Perpendicular Line", diagram, listOf("Point", "Geodesic"), listOf(0, 3))
             }
             "ReflectionPoint" -> {
@@ -895,7 +899,7 @@ class SketchpadApp : Application() {
                     "3" to SerializedMetadata(isInput = true),
                     "4" to SerializedMetadata(visible = true)
                 )
-                val diagram = SerializedDiagram(APP_NAME, APP_VERSION, "riemann", objects, metadata)
+                val diagram = SerializedDiagram(APP_NAME, APP_VERSION, "riemann", objects = objects, metadata = metadata)
                 LoadedConstruction("Reflection Point", diagram, listOf("Point", "Geodesic"), listOf(0, 3))
             }
             else -> null

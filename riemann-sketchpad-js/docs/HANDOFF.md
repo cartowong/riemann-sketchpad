@@ -18,6 +18,7 @@
 - **Redraw, not update in place.** Rotating the camera changes every curve, so `scene.ts` rebuilds the drawing group on each change. Only the invisible grab circles persist, so a drag in progress keeps its pointer capture.
 - **No clip path.** Every curve lies inside the disk by construction, so the app's clip is omitted; points on the silhouette are therefore whole dots, and labels may sit in the margin.
 - **Free-point clamp stays a hair in front.** A point dragged past the edge is placed at radius 1 - 1e-12, so rounding cannot put it on the back hemisphere, where it would vanish and lose its grab target.
+- **The file's `viewport` is the starting view** (`SUPPORTED_MAJOR` is 2); `azimuth`/`elevation` attributes or options override it per value, and `reset()` returns to that start. Removing an attribute returns its angle to the file's value.
 - **A changed `azimuth` or `elevation` attribute moves only that angle** and keeps dragged points; other attributes re-render from the saved positions, as in the Euclid library.
 - **Segments are split at the silhouette** (the app is not); the split is found in 3D, so each piece is wholly front or back.
 - **MIT, not GPL.** The app is GPL v3; the library shares no code with it and is MIT so that sites can embed it freely.

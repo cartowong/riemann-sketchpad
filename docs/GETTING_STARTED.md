@@ -118,7 +118,7 @@ Try turning the sphere here:
 
 [Live diagram: `docs/getting-started/stage-3-triangle.json`, interactive, `azimuth="30" elevation="-20" back-face`, with a Reset button. Alt text: Triangle ABC and its two circles seen from the side of the sphere, with the back of the circles drawn faintly; the sliders turn the sphere.]
 
-> **Tip.** The view is not part of the diagram. Turning the sphere cannot be undone, and it is not saved with the file.
+> **Tip.** Turning the sphere cannot be undone, but the view is saved with the file. **File → Open** shows the diagram turned the way it was when you saved it.
 
 ## 3. Tidy up
 
@@ -193,7 +193,7 @@ You can also measure a circle, which gives its circumference.
 1. Choose **File → Save** (⌘S) and pick a name. The diagram is saved as a `.json` file.
 2. Open it again at any time with **File → Open** (⌘O).
 
-The file stores the construction, labels, styles and measurements. It does not store how the sphere is turned, the grid, or whether the back face is shown.
+The file stores the construction, labels, styles, measurements and how the sphere is turned. It does not store the grid or whether the back face is shown.
 
 To use the diagram in a document or on a web page, export it as a picture.
 
@@ -286,7 +286,7 @@ For whoever builds the page from Euclid's: these are deliberate, and come from t
 
 ## Stage files
 
-All in `docs/getting-started/`. Each is a diagram the app can open with **File → Open**, so any screenshot can be retaken from a known state. They declare version `1.1.0` (the app is 1.2.1; the format did not change), because riemann-sketchpad-js reads files up to 1.1 without a console warning.
+All in `docs/getting-started/`. Each is a diagram the app can open with **File → Open**, so any screenshot can be retaken from a known state. They declare version `2.0.0` and the Front view (`"viewport": { "azimuth": 0.0, "elevation": 0.0 }`), so each opens at Azimuth 0°, Elevation 0°.
 
 The main triangle is placed symmetrically about the centre of the default view: its circumcentre is the point facing the viewer, (0, 0, 1). A = (−0.5, −0.2887, 0.8165) and B = (0.5, −0.2887, 0.8165), so AB is 60° of arc. C is `CircleCircleIntersection` with `sign: 1`, which is the upper crossing, at (0, 0.5774, 0.8165). Every point used in the page is on the front of the sphere in the default view.
 
@@ -325,8 +325,8 @@ Captured by hand on macOS. Save each file under `docs/images/getting-started/` w
 **Before you start**
 
 - Launch the app fresh (`./gradlew run` or the installed app) and leave the window at its opening size (1440×720). A fresh launch starts at Azimuth 0°, Elevation 0°, grid on, back face hidden.
-- The camera and the back-face setting are **not stored in the diagram files** and **are not reset by File → Open**. Before every shot, check that both slider labels read **0°** and that the View menu offers **Show Back Face** (meaning the back face is hidden), unless the row says otherwise. Getting a slider back to exactly 0 by dragging is fiddly; if it will not settle, quit and relaunch the app.
-- Opening a file after changing the diagram asks "You have unsaved changes. Open a new diagram?": click **OK**. Nothing in the stage files is overwritten unless you choose **File → Save**.
+- **File → Open** turns the camera to the view saved in the file (Azimuth 0°, Elevation 0° for every stage file) and hides the back face. After a shot that turns the sphere, check that both slider labels read **0°** and that the View menu offers **Show Back Face** (meaning the back face is hidden), unless the next row says otherwise. Getting a slider back to exactly 0 by dragging is fiddly; reopening the stage file is quicker.
+- Opening a file after changing the diagram or turning the sphere asks "You have unsaved changes. Open a new diagram?": click **OK**. Nothing in the stage files is overwritten unless you choose **File → Save**.
 - Clear the selection before each canvas shot (with **Select**, click an empty part of the sphere), unless the row says to select something.
 
 **How to capture**

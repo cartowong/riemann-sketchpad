@@ -4,10 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-12
+
+**Breaking:** diagram and construction files from 1.x no longer open. Diagram files now must contain the saved view.
+
+### Added
+
+- Diagram files store the camera view (azimuth and elevation) in a required `"viewport"` field. File → Open turns the sphere to the saved view, and changing the view counts as an unsaved change
+- Headless `--export` renders from the file's saved view instead of the Front view
+- `riemann-sketchpad-js` starts from the file's saved view; a page's `azimuth`/`elevation` attributes or options still take priority, and `reset()` returns to the starting view
 
 ### Changed
 
+- File format version 2.0.0. The app and `riemann-sketchpad-js` reject 1.x files, and construction files never contain `"viewport"`
+- File → Open checks the file's app name, version, model and view before clearing the current diagram, so a file that fails those checks leaves the diagram as it was
 - README: shows the app screenshot, and the changelog link now points at `docs/CHANGELOG.md`
 
 ### Fixed

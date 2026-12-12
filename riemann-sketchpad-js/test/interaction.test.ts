@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { art, attr, C, drag, hits, mount, pointer, R } from "./dom";
-import { fp, norm, obj } from "./helpers";
+import { DiagramView } from "../src/view";
+import { parseDiagram } from "../src/parse";
+import { file, fp, norm, obj } from "./helpers";
 
 beforeEach(() => {
   document.body.replaceChildren();
@@ -180,6 +182,21 @@ describe("setView", () => {
     expect(warn).toHaveBeenCalledTimes(1);
     expect(sliders(div)[0].value).toBe("0");
     warn.mockRestore();
+  });
+
+  it("starts at the file's viewport; options override it per value; reset() returns to that start", () => {
+    const at = (opts: Record<string, number>) => {
+      const div = document.createElement("div");
+      document.body.append(div);
+      const view = new DiagramView(div, parseDiagram(file([fp(0, [0, 0, 1])], {}, { viewport: { azimuth: 30, elevation: 20 } })), { interactive: true, ...opts });
+      return view;
+    };
+    expect(at({}).camera).toEqual({ azimuth: 30, elevation: 20 });
+    const mixed = at({ azimuth: 50 });
+    expect(mixed.camera).toEqual({ azimuth: 50, elevation: 20 });
+    mixed.setView(-10, -10);
+    mixed.reset();
+    expect(mixed.camera).toEqual({ azimuth: 50, elevation: 20 });
   });
 
   it("does not fire view when nothing changes", () => {
