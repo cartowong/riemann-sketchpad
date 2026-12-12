@@ -665,7 +665,7 @@ Every JSON file includes top-level `"appName"` and `"version"` fields. The `appN
 **Compatibility contract**:
 - Within a major version, all changes to the serialization format must be **additive only**.
 
-**No cross-compatibility**: Riemann Sketchpad files cannot be loaded into Poincare Sketchpad and vice versa. The model field validation enforces this.
+**No cross-compatibility**: Riemann Sketchpad files cannot be loaded into Poincaré Sketchpad and vice versa. The model field validation enforces this.
 
 ---
 

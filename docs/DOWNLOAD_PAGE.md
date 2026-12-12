@@ -56,7 +56,7 @@ Links: [Full changelog](https://github.com/cartowong/riemann-sketchpad/blob/main
 Draw a triangle on the sphere, and find its angles add up to more than 180°, in about ten minutes.
 Button: **Getting started** → `../getting-started/index.html`
 
-Also available: [Euclid Sketchpad](https://cartowong.github.io/euclid-sketchpad/) and [Poincare Sketchpad](https://cartowong.github.io/poincare-sketchpad/).
+Also available: [Euclid Sketchpad](https://cartowong.github.io/euclid-sketchpad/) and [Poincaré Sketchpad](https://cartowong.github.io/poincare-sketchpad/).
 
 ### Where each statement comes from
 

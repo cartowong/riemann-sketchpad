@@ -186,18 +186,18 @@ The implementation is split into two checkpoints at a clean architectural bounda
 - **Measurements are spherical.** Distance: `arccos(P · Q)`. Circumference: `2π sin(r)`. Area: spherical excess `(sum of angles) - (n-2)π`.
 - **Elliptical arc rendering via `Path` with `ArcTo`.** JavaFX `ArcTo` supports elliptical arcs with `radiusX`, `radiusY`, and `xAxisRotation`, which is exactly what orthographic-projected great circles produce. SVG export uses the same elliptical arc parameters.
 - **Screen Y-flip in ellipse rotation.** Model space is Y-up; JavaFX screen space is Y-down. The ellipse rotation angle must use `atan2(npx, -npy)` (negated Y) to correctly orient projected great circles and small circles. The edge-on fallback line direction is `(cosR, -sinR)` (the rotated major axis direction). Getting this wrong causes curves to miss their parent points by ~13% at typical non-default camera orientations.
-- **Serialization uses `"model": "riemann"`.** No cross-compatibility with Poincare Sketchpad files. The `z` field is added to `SerializedObject` for 3D point coordinates.
+- **Serialization uses `"model": "riemann"`.** No cross-compatibility with Poincaré Sketchpad files. The `z` field is added to `SerializedObject` for 3D point coordinates.
 - **Grid is meridians + parallels, on by default.** 12 meridians at 30° intervals + 5 parallels at 30° latitude intervals (including equator). Grid rotates with the camera view.
-- **Screen-space angle arcs.** Same approach as Poincare Sketchpad — fixed pixel radius from vertex screen position. Tangent vectors projected to screen space for start/sweep angles.
+- **Screen-space angle arcs.** Same approach as Poincaré Sketchpad — fixed pixel radius from vertex screen position. Tangent vectors projected to screen space for start/sweep angles.
 - **Region split rendering deferred.** v1 uses a simple opacity rule (any vertex on front → full opacity, all on back → reduced). Proper split rendering at the silhouette for region edges is a future enhancement.
 - **Overlay groups are mouseTransparent.** `objectGroup`, `previewGroup`, and `constructionPreviewGroup` are set to `isMouseTransparent = true` so that `sphereDisk` is always the JavaFX press-drag-release target. Without this, `render()` clears and rebuilds `objectGroup.children` during `onMousePressed`, detaching the original press target and breaking the drag gesture. All hit-testing is done manually via `HitTester`, so JavaFX node picking on these groups is never needed.
 - **Hit-testing samples curves in 3D, not screen space.** `distanceToGeodesic()` and `distanceToCircle()` in `HitTester` use `circlePlaneBasis()` to get an orthonormal basis for the curve's plane, sample 3D points along the curve, check `isOnFrontHemisphere()`, then project to screen for distance. This avoids the ambiguity of orthographic projection where each screen point maps to two sphere points (front and back).
 - **SelectionTool defers deselect to mouseReleased.** Clicking an already-selected object sets `pendingDeselect` instead of immediately removing it from `selectedIds`. If no drag occurs, `onMouseReleased` applies the deselect. This ensures drag can start on already-selected objects.
 - **Backspace deletes through a scene key handler, not an accelerator.** The Delete menu item's accelerator is the Delete key (a menu item holds only one). A `KEY_PRESSED` handler (not a filter) on the scene in `SketchpadApp` calls `doDeleteSelected()` on plain Backspace, skipping it when a `TextInputControl` has focus so text editing keeps the key.
 
-## Known Differences from Poincare Sketchpad
+## Known Differences from Poincaré Sketchpad
 
-| Aspect | Poincare Sketchpad | Riemann Sketchpad |
+| Aspect | Poincaré Sketchpad | Riemann Sketchpad |
 |--------|-------------------|-------------------|
 | Model | Poincare disk (2D) | Riemann sphere (3D) |
 | Coordinates | `(x, y)` in open unit disk | `(x, y, z)` on unit sphere |
@@ -242,7 +242,7 @@ Implemented per `docs/SPEC.md` §12.7. SVG snapshot tests (`SvgExportSnapshotTes
 
 ### ~~7. Default labels never reset and ignore labels in use~~ (Fixed)
 
-`GeometricObjectManager.nextDefaultLabel()` handed out letters from a private `labelCounter` that was never reset (not by **File → New**, **File → Open**, undo or `restore()`) and ignored labels already in the diagram, so the **Label** tool could duplicate an existing label. Fixed by dropping `labelCounter` and returning the first label in the A, B, …, Z, AA, … sequence not used by any object (hidden labels count as used), as Euclid Sketchpad and Poincare Sketchpad do.
+`GeometricObjectManager.nextDefaultLabel()` handed out letters from a private `labelCounter` that was never reset (not by **File → New**, **File → Open**, undo or `restore()`) and ignored labels already in the diagram, so the **Label** tool could duplicate an existing label. Fixed by dropping `labelCounter` and returning the first label in the A, B, …, Z, AA, … sequence not used by any object (hidden labels count as used), as Euclid Sketchpad and Poincaré Sketchpad do.
 
 **Website:** `docs/GETTING_STARTED.md` can now drop the open question about default labels and the advice to start the capture session from a fresh launch. The page text itself does not mention the bug, so it needs no change.
 

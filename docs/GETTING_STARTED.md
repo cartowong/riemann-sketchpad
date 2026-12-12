@@ -261,7 +261,7 @@ Loaded constructions are not remembered when you quit. Keep them in one folder a
 - Questions or problems: [open an issue on GitHub](https://github.com/cartowong/riemann-sketchpad/issues).
 - New versions and what changed: [releases](https://github.com/cartowong/riemann-sketchpad/releases) and the [changelog](https://github.com/cartowong/riemann-sketchpad/blob/main/docs/CHANGELOG.md).
 - Put your diagrams on a web page, with draggable points and a sphere readers can turn: see the [riemann-sketchpad-js demo](../riemann-sketchpad-js/index.html).
-- The same tools on a flat plane and in the hyperbolic plane: [Euclid Sketchpad](https://cartowong.github.io/euclid-sketchpad/) and [Poincare Sketchpad](https://cartowong.github.io/poincare-sketchpad/).
+- The same tools on a flat plane and in the hyperbolic plane: [Euclid Sketchpad](https://cartowong.github.io/euclid-sketchpad/) and [Poincaré Sketchpad](https://cartowong.github.io/poincare-sketchpad/).
 
 ---
 

@@ -173,7 +173,7 @@ On the sphere, two distinct great circles always intersect at exactly two antipo
   3. Normalize: the two intersection points are `+normalize(v)` and `-normalize(v)`.
   4. Select by `sign`: `+1` or `-1`.
   5. For segments: check if the selected point lies on both arcs. If not, undefined.
-- **Note:** Unlike Poincare Sketchpad, the `sign` field is required for geodesic-geodesic intersections because two distinct great circles always meet at two antipodal points.
+- **Note:** Unlike Poincaré Sketchpad, the `sign` field is required for geodesic-geodesic intersections because two distinct great circles always meet at two antipodal points.
 
 **GeodesicCircleIntersection**
 

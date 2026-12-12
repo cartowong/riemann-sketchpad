@@ -156,7 +156,7 @@ Not drawn: measurements, and the app's selection and hover highlights.
 When a diagram cannot be shown, a short message appears in its place, an `error` event fires, and the details go to the browser console.
 
 - **Nothing loads when I open the page from disk.** Browsers block `src` loading on `file://` pages. Serve the folder with a local web server, or use an [inline diagram](#inline-diagrams).
-- **"This file is not a Riemann Sketchpad file."** The file came from another app, such as Poincare Sketchpad.
+- **"This file is not a Riemann Sketchpad file."** The file came from another app, such as Poincaré Sketchpad.
 - **The diagram loads from another site but fails.** That site must allow cross-origin requests (CORS), or host the `.json` file alongside your page.
 
 ## Browser support
