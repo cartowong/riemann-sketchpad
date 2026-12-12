@@ -13,9 +13,6 @@ class GeometricObjectManager {
     private val metadata: HashMap<Int, ObjectMetadata> = HashMap()
     private var nextId: Int = 0
 
-    // Label counter for nextDefaultLabel
-    private var labelCounter: Int = 0
-
     fun getObjects(): Map<Int, GeometricObject> = objects
     fun getMetadata(): Map<Int, ObjectMetadata> = metadata
     fun getMetadata(id: Int): ObjectMetadata? = metadata[id]
@@ -141,12 +138,14 @@ class GeometricObjectManager {
     }
 
     /**
-     * Get the next default label (A, B, C, ..., Z, AA, AB, ...).
+     * Get the first default label (A, B, C, ..., Z, AA, AB, ...) not already used
+     * by an object in the diagram. Hidden labels count as used.
      */
     fun nextDefaultLabel(): String {
-        val label = indexToLabel(labelCounter)
-        labelCounter++
-        return label
+        val usedLabels = metadata.values.mapNotNullTo(HashSet()) { it.label }
+        var index = 0
+        while (indexToLabel(index) in usedLabels) index++
+        return indexToLabel(index)
     }
 
     private fun indexToLabel(index: Int): String {

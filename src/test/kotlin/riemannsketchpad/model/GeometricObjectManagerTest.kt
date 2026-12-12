@@ -121,20 +121,62 @@ class GeometricObjectManagerTest {
         assertEquals(0.0, snappedObj.y, tol)
     }
 
+    /** Add a free point and give it the next default label, as the Label tool does. */
+    private fun addLabelledPoint(mgr: GeometricObjectManager): String {
+        val id = mgr.addObject(FreePoint(mgr.getNextId(), 1.0, 0.0, 0.0))
+        val label = mgr.nextDefaultLabel()
+        mgr.getMetadata(id)!!.label = label
+        return label
+    }
+
     @Test
     fun `nextDefaultLabel generates sequential labels`() {
         val mgr = GeometricObjectManager()
-        assertEquals("A", mgr.nextDefaultLabel())
-        assertEquals("B", mgr.nextDefaultLabel())
-        assertEquals("C", mgr.nextDefaultLabel())
+        assertEquals("A", addLabelledPoint(mgr))
+        assertEquals("B", addLabelledPoint(mgr))
+        assertEquals("C", addLabelledPoint(mgr))
     }
 
     @Test
     fun `nextDefaultLabel wraps to AA after Z`() {
         val mgr = GeometricObjectManager()
-        for (i in 0 until 26) mgr.nextDefaultLabel() // A-Z
-        assertEquals("AA", mgr.nextDefaultLabel())
-        assertEquals("AB", mgr.nextDefaultLabel())
+        for (i in 0 until 26) addLabelledPoint(mgr) // A-Z
+        assertEquals("AA", addLabelledPoint(mgr))
+        assertEquals("AB", addLabelledPoint(mgr))
+    }
+
+    @Test
+    fun `nextDefaultLabel skips labels already in the diagram`() {
+        val mgr = GeometricObjectManager()
+        for (label in listOf("A", "B", "D")) {
+            mgr.addObject(FreePoint(mgr.getNextId(), 1.0, 0.0, 0.0), ObjectMetadata(label = label))
+        }
+        assertEquals("C", mgr.nextDefaultLabel())
+    }
+
+    @Test
+    fun `nextDefaultLabel counts hidden labels as used`() {
+        val mgr = GeometricObjectManager()
+        mgr.addObject(FreePoint(0, 1.0, 0.0, 0.0), ObjectMetadata(label = "A", labelVisible = false))
+        assertEquals("B", mgr.nextDefaultLabel())
+    }
+
+    @Test
+    fun `nextDefaultLabel reuses labels freed by restore`() {
+        val mgr = GeometricObjectManager()
+        val empty = mgr.snapshot()
+        addLabelledPoint(mgr)
+        addLabelledPoint(mgr)
+        mgr.restore(empty)
+        assertEquals("A", mgr.nextDefaultLabel())
+    }
+
+    @Test
+    fun `nextDefaultLabel reuses labels of removed objects`() {
+        val mgr = GeometricObjectManager()
+        addLabelledPoint(mgr) // A
+        mgr.removeWithDescendants(0)
+        assertEquals("A", mgr.nextDefaultLabel())
     }
 
     @Test

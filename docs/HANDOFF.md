@@ -5,7 +5,7 @@
 
 ## Current State
 
-- **Build:** `./gradlew test` passes (130 tests green, including SVG golden-file, PDF export and riemann-sketchpad-js fixture golden tests). `build.gradle.kts` extracts version from `Main.kt`.
+- **Build:** `./gradlew test` passes (134 tests green, including SVG golden-file, PDF export and riemann-sketchpad-js fixture golden tests). `build.gradle.kts` extracts version from `Main.kt`.
 - **Code:** Both checkpoints complete. Full application (`geometry/`, `model/`, `persistence/`, `ui/`, `export/`) implemented.
 - **Git:** Repository initialized. `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
@@ -240,11 +240,11 @@ Two bugs in `HitTester.isPointInAngleSector()`: (1) `mouseAngle` used Y-up conve
 
 Implemented per `docs/SPEC.md` §12.7. SVG snapshot tests (`SvgExportSnapshotTest`) were added first, then the SVG half of `ExportRenderer` was refactored into a shared walker drawing through the internal `ExportCanvas` interface, with `SvgExportCanvas` (byte-identical to the old output) and `PdfExportCanvas` (PDFBox 3.0.8, arcs converted to cubic Béziers by `BezierArcs`) backends. PNG stays on `GeometryRenderer`. Pages are W×H points, labels use embedded DejaVu Sans (missing glyphs become `?` with a warning), metadata sets Creator `Riemann Sketchpad <version>` and Title from the file name, and headless export writes 6 files. PDFBox works within the existing jlink modules. To regenerate SVG goldens after an intended output change, run `UPDATE_GOLDENS=true ./gradlew test` and review the diff. Goldens are marked `-text` in `.gitattributes` so Windows checkouts keep LF line endings, and CI runs the tests on macOS and Windows. Silhouette-split arcs are exact half-ellipses whose large-arc flag would otherwise depend on platform `atan2` rounding; `ExportRenderer.ellipseArc()` pins it to `false` for 180° arcs (visually identical) so SVG output is the same on every OS.
 
-### 7. Default labels never reset and ignore labels in use
+### ~~7. Default labels never reset and ignore labels in use~~ (Fixed)
 
-`GeometricObjectManager.nextDefaultLabel()` hands out letters from a private `labelCounter` that is never reset: not by **File → New**, **File → Open** or undo, and not by `restore()`. It also does not look at the labels already in the diagram. So after opening a file whose points are labelled A, B, C, the **Label** tool gives the next point A (or whatever letter the counter has reached), which duplicates an existing label. Euclid Sketchpad and Poincare Sketchpad pick the first label not in use (`usedLabels` loop); the fix is to do the same here and drop `labelCounter`.
+`GeometricObjectManager.nextDefaultLabel()` handed out letters from a private `labelCounter` that was never reset (not by **File → New**, **File → Open**, undo or `restore()`) and ignored labels already in the diagram, so the **Label** tool could duplicate an existing label. Fixed by dropping `labelCounter` and returning the first label in the A, B, …, Z, AA, … sequence not used by any object (hidden labels count as used), as Euclid Sketchpad and Poincare Sketchpad do.
 
-**Website:** once fixed, `docs/GETTING_STARTED.md` can drop the open question about default labels and the advice to start the capture session from a fresh launch. The page text itself does not mention the bug, so it needs no change.
+**Website:** `docs/GETTING_STARTED.md` can now drop the open question about default labels and the advice to start the capture session from a fresh launch. The page text itself does not mention the bug, so it needs no change.
 
 ### 8. Camera and back-face setting are not reset by File → Open or File → New
 
