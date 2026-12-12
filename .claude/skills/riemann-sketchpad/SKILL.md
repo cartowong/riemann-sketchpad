@@ -1,7 +1,7 @@
 ---
 name: riemann-sketchpad
-description: Project skills for Riemann Sketchpad. Supports 4 actions — "deploy app" (version release), "export diagram" (headless PNG/SVG/PDF), "merge pr" (merge release PR and push tag), "update screenshot" (copy app screenshot to GitHub Pages). Use when user says "deploy", "release", "cut a release", "export diagram", "merge release", "merge release pr", "update screenshot", or invokes /riemann-sketchpad.
-allowed-tools: Bash(git tag *) Bash(git add *) Bash(git commit *) Bash(git push *) Bash(gh pr *) Bash(./gradlew *) Bash(ls *) Bash(git checkout *) Bash(git pull *) Bash(git branch *) Bash(git diff *) Bash(git log *) Bash(git status *) Bash(cp *)
+description: Project skills for Riemann Sketchpad. Supports 4 actions — "deploy app" (version release: commit, PR, merge, tag and installer build in one go), "export diagram" (headless PNG/SVG/PDF), "merge pr" (merge release PR and push tag), "update screenshot" (copy app screenshot to GitHub Pages). Use when user says "deploy", "release", "cut a release", "export diagram", "merge release", "merge release pr", "update screenshot", or invokes /riemann-sketchpad.
+allowed-tools: Bash(git tag *) Bash(git add *) Bash(git commit *) Bash(git push *) Bash(gh pr *) Bash(./gradlew *) Bash(ls *) Bash(git checkout *) Bash(git pull *) Bash(git branch *) Bash(git diff *) Bash(git log *) Bash(git status *) Bash(cp *) Bash(gh run *)
 ---
 
 # Riemann Sketchpad
@@ -33,7 +33,7 @@ These apply to **Deploy App**:
 
 ## Deploy App
 
-Prepare a versioned release: bump version, update docs, tag, and commit.
+Cut a versioned release end to end: bump version, update docs, commit, open the release PR, merge it once CI passes, push the tag from `main` (which builds the installers), and clean up the release branch. The user invoking Deploy App is the go-ahead for all of it, including merging and pushing the tag; do not stop to ask in between unless a step below says to.
 
 ### Inputs
 
@@ -47,7 +47,7 @@ Requires a **version number** (e.g. `1.0.1`, `1.1.0`, `2.0.0`).
 1. Read the current version from `APP_VERSION` in `src/main/kotlin/riemannsketchpad/Main.kt`.
 2. Compare the requested version to the current version using semver ordering:
    - **Requested < current**: warn the user that this is a downgrade and ask for confirmation.
-   - **Requested == current**: check if git tag `v<version>` already exists (`git tag -l "v<version>"`). If it does, **stop** — the version is already released. If the tag does not exist, skip version-bump steps and proceed to doc review and tagging.
+   - **Requested == current**: check if git tag `v<version>` already exists (`git tag -l "v<version>"`). If it does, **stop** — the version is already released. If the tag does not exist, skip step 1 and run steps 2–8 (in step 2, date an existing `[<version>] - Unreleased` heading instead of adding a new section).
    - **Requested > current**: proceed with the full flow below.
 
 ### Release flow (version > current)
@@ -87,24 +87,22 @@ Run `./gradlew clean test`. If any test fails, **stop the release** and report f
 
 #### 6. Git tag and commit
 
-- Stage all changed files by name.
+- If on `main` or a branch other than `release/<version>`, create the release branch first: `git checkout -b release/<version>`. (Merge Release PR only finds `release/*` branches, and the tag must later be pushed from `main`.)
+- Stage all changed files by name. Never stage gitignored files (e.g. `custom/`).
 - Commit with message: `Release v<version>`
 
 #### 7. Push and release
 
 Check which branch you are on (`git branch --show-current`).
 
-**If on `main`:**
-- Create an annotated git tag: `git tag -a v<version> -m "Release v<version>"`
-- Push the commit and tag: `git push --follow-tags`
-- Explain that pushing the `v*` tag triggers the GitHub Actions release workflow (`.github/workflows/release.yml`), which builds macOS (.dmg) and Windows (.msi) installers and creates a GitHub Release with them attached.
+- Push the branch: `git push -u origin release/<version>`
+- Create a pull request: `gh pr create --base main --title "Release v<version>" --body "<brief description>"`
+- Then carry straight on with [Merge Release PR](#merge-release-pr) steps 2–6 for this PR (no need to find or confirm it), including waiting for CI. Delete the release branch in step 6 without asking: it is merged, and `git branch -d` refuses an unmerged branch.
+- **IMPORTANT — tag must be pushed from `main`.** Never tag the release branch; the release tag must point to the merge commit on `main` and be pushed from `main`.
 
-**If on a feature/side branch:**
-- Do **NOT** create the git tag yet.
-- Push the branch: `git push -u origin <branch-name>`
-- Create a pull request: `gh pr create --title "Release v<version>" --body "<brief description>"`
-- Tell the user they can run **`/riemann-sketchpad merge pr`** to merge the PR, push the tag, and clean up the branch.
-- **IMPORTANT — tag must be pushed from `main`.** The release tag must point to a commit on `main` and be pushed from `main`.
+#### 8. Report
+
+Give the user the PR link, the tag, and the release workflow run with its result, and the GitHub Release link once it exists (`gh release view v<version> --json url`).
 
 ---
 
@@ -143,13 +141,23 @@ Merge a release PR, push the release tag from `main`, and clean up the release b
 
 #### 1. Find the release PR
 
-Run `gh pr list --head "release/" --state open` to find open PRs from `release/*` branches.
+Find open PRs from `release/*` branches (`--head` needs an exact branch name, so filter instead):
+
+```
+gh pr list --state open --json number,title,headRefName --jq '.[] | select(.headRefName | startswith("release/"))'
+```
 
 - If **no release PR is found**, tell the user and stop.
 - If **multiple release PRs are found**, list them and ask which one to merge.
 - If **exactly one** is found, confirm it with the user (show PR number, title, branch name) before proceeding.
 
-#### 2. Merge the PR
+#### 2. Wait for CI, then merge the PR
+
+```
+gh pr checks <number> --watch --interval 20
+```
+
+If any check fails, **stop** and report it: do not merge with failing checks (the Windows job guards the SVG goldens' line endings). When all pass:
 
 ```
 gh pr merge <number> --merge --admin
@@ -173,9 +181,13 @@ git tag -a v<version> -m "Release v<version>"
 git push --follow-tags
 ```
 
-Explain that pushing the `v*` tag triggers the GitHub Actions release workflow (`.github/workflows/release.yml`), which builds macOS (.dmg) and Windows (.msi) installers and creates a GitHub Release with them attached.
+Pushing the `v*` tag triggers the GitHub Actions release workflow (`.github/workflows/release.yml`), which builds macOS (.dmg) and Windows (.msi) installers and creates a GitHub Release with them attached.
 
-#### 5. Clean up the release branch
+#### 5. Watch the release workflow
+
+The run can take a few seconds to appear. Find it with `gh run list --workflow release.yml --limit 1` (its branch column shows `v<version>`), then `gh run watch <run-id> --exit-status`. If it fails, report the failing job (`gh run view <run-id> --log-failed`) and stop; do not delete or move the tag without asking. On success, report the GitHub Release link (`gh release view v<version> --json url`).
+
+#### 6. Clean up the release branch
 
 **Ask the user for confirmation** before deleting. Show the branch name.
 
