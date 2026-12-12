@@ -1,15 +1,16 @@
 # Riemann Sketchpad — Handoff Document
 
-**Date:** 2026-12-05
+**Date:** 2026-12-11
 **Branch:** `main`
 
 ## Current State
 
-- **Build:** `./gradlew test` passes (130 tests green, including SVG golden-file, PDF export and riemann-sketchpad-js fixture golden tests). `build.gradle.kts` extracts version from `Main.kt`.
+- **Build:** `./gradlew test` passes (134 tests green, including SVG golden-file, PDF export and riemann-sketchpad-js fixture golden tests). `build.gradle.kts` extracts version from `Main.kt`.
 - **Code:** Both checkpoints complete. Full application (`geometry/`, `model/`, `persistence/`, `ui/`, `export/`) implemented.
 - **Git:** Repository initialized. `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **CI:** GitHub Actions `ci.yml` for running tests on PRs. `release.yml` builds macOS (.dmg) and Windows (.msi) installers on `v*` tag push.
+- **Website pages planned, not built:** a Getting Started page and a Download page, with shared navigation reused from Euclid Sketchpad's site. Plans in `docs/GETTING_STARTED.md` (page text, 17 screenshots to capture, capture steps) and `docs/DOWNLOAD_PAGE.md` (page text, navigation, files to reuse). Stage diagrams for the screenshots and live figures are in `docs/getting-started/`.
 
 ## Sub-project: riemann-sketchpad-js
 
@@ -238,3 +239,15 @@ Two bugs in `HitTester.isPointInAngleSector()`: (1) `mouseAngle` used Y-up conve
 ### ~~6. PDF export not implemented yet~~ (Implemented)
 
 Implemented per `docs/SPEC.md` §12.7. SVG snapshot tests (`SvgExportSnapshotTest`) were added first, then the SVG half of `ExportRenderer` was refactored into a shared walker drawing through the internal `ExportCanvas` interface, with `SvgExportCanvas` (byte-identical to the old output) and `PdfExportCanvas` (PDFBox 3.0.8, arcs converted to cubic Béziers by `BezierArcs`) backends. PNG stays on `GeometryRenderer`. Pages are W×H points, labels use embedded DejaVu Sans (missing glyphs become `?` with a warning), metadata sets Creator `Riemann Sketchpad <version>` and Title from the file name, and headless export writes 6 files. PDFBox works within the existing jlink modules. To regenerate SVG goldens after an intended output change, run `UPDATE_GOLDENS=true ./gradlew test` and review the diff. Goldens are marked `-text` in `.gitattributes` so Windows checkouts keep LF line endings, and CI runs the tests on macOS and Windows. Silhouette-split arcs are exact half-ellipses whose large-arc flag would otherwise depend on platform `atan2` rounding; `ExportRenderer.ellipseArc()` pins it to `false` for 180° arcs (visually identical) so SVG output is the same on every OS.
+
+### ~~7. Default labels never reset and ignore labels in use~~ (Fixed)
+
+`GeometricObjectManager.nextDefaultLabel()` handed out letters from a private `labelCounter` that was never reset (not by **File → New**, **File → Open**, undo or `restore()`) and ignored labels already in the diagram, so the **Label** tool could duplicate an existing label. Fixed by dropping `labelCounter` and returning the first label in the A, B, …, Z, AA, … sequence not used by any object (hidden labels count as used), as Euclid Sketchpad and Poincare Sketchpad do.
+
+**Website:** `docs/GETTING_STARTED.md` can now drop the open question about default labels and the advice to start the capture session from a fresh launch. The page text itself does not mention the bug, so it needs no change.
+
+### ~~8. Camera and back-face setting are not reset by File → Open or File → New~~ (Fixed)
+
+The Azimuth/Elevation camera and **View → Show Back Face** kept their state when a diagram was opened or a new one started, and neither is stored in the file, so a diagram could open seen from an odd angle. Fixed by `SketchpadApp.resetView()`, which **File → New** and a successful **File → Open** call to return the camera to the Front view (azimuth 0°, elevation 0°) and hide the back face. The grid setting is left as it is. A failed Open leaves the view unchanged.
+
+**Website:** the capture steps in `docs/GETTING_STARTED.md` tell the user to check both sliders read 0° and the back face is hidden before every shot. That check can now be shortened to the shots that follow a camera change.

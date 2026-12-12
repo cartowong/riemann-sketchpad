@@ -707,11 +707,24 @@ class SketchpadApp : Application() {
         undoManager.reset()
         undoManager.checkpoint()
         undoManager.markSaved()
+        resetView()
         canvas.selectedIds.clear()
         canvas.hitTester.rebuildIntersectionCache()
         canvas.render()
         objectListPane.refresh()
         measurementsPane.refresh()
+    }
+
+    /**
+     * Return the camera to the default Front view and hide the back face, so a new or
+     * opened diagram is not shown from the previous diagram's angle. Neither setting is
+     * stored in the file.
+     */
+    private fun resetView() {
+        canvas.azimuthProperty.set(0.0)
+        canvas.elevationProperty.set(0.0)
+        canvas.showBackFace = false
+        backFaceMenuItem.text = "Show Back Face"
     }
 
     private fun doSave(stage: Stage) {
@@ -741,6 +754,7 @@ class SketchpadApp : Application() {
             undoManager.reset()
             undoManager.checkpoint()
             undoManager.markSaved()
+            resetView()
             canvas.selectedIds.clear()
             canvas.hitTester.rebuildIntersectionCache()
             canvas.render()

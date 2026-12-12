@@ -1,0 +1,62 @@
+{
+    "appName": "RiemannSketchpad",
+    "version": "1.1.0",
+    "model": "riemann",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": -0.5,
+            "y": -0.288675134594813,
+            "z": 0.816496580927726
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": 0.5,
+            "y": -0.288675134594813,
+            "z": 0.816496580927726
+        },
+        {
+            "id": 2,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 3,
+            "type": "Circle",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 4,
+            "type": "Circle",
+            "parentIds": [
+                1,
+                0
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {
+            "label": "A",
+            "labelVisible": true,
+            "labelOffsetX": -18.0,
+            "labelOffsetY": 18.0
+        },
+        "1": {
+            "label": "B",
+            "labelVisible": true,
+            "labelOffsetX": 8.0,
+            "labelOffsetY": 18.0
+        },
+        "2": {},
+        "3": {},
+        "4": {}
+    }
+}

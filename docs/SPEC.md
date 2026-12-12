@@ -439,10 +439,10 @@ Tracks the undo stack index at save time (`savedIndex`). If `currentIndex != sav
 
 | Item | Shortcut | Description |
 |------|----------|-------------|
-| New | Cmd+N | Clear canvas (with unsaved-changes confirmation) |
+| New | Cmd+N | Clear canvas and reset the view to Front with the back face hidden (with unsaved-changes confirmation) |
 | *(separator)* | | |
 | Save | Cmd+S | Save diagram to JSON via FileChooser |
-| Open | Cmd+O | Load diagram from JSON via FileChooser (with unsaved-changes confirmation) |
+| Open | Cmd+O | Load diagram from JSON via FileChooser and reset the view to Front with the back face hidden (with unsaved-changes confirmation) |
 | *(separator)* | | |
 | Export | Cmd+E | Open export dialog |
 
@@ -641,7 +641,7 @@ JSON via kotlinx.serialization. Top-level structure:
 ### 11.2 Diagram Save/Load
 
 - **Save** (Cmd+S): serializes the full manager state via `DiagramSerializer.serialize()`. Marks undo as saved.
-- **Open** (Cmd+O): validates `model` field, clears current state, deserializes via `DiagramSerializer.deserialize()`, rebuilds intersection cache, creates checkpoint, marks saved.
+- **Open** (Cmd+O): validates `model` field, clears current state, deserializes via `DiagramSerializer.deserialize()`, creates checkpoint, marks saved, resets the camera to azimuth 0° / elevation 0° and hides the back face (neither is stored in the file), rebuilds intersection cache. If the file fails to load, the view is left unchanged.
 
 ### 11.3 Construction Files
 

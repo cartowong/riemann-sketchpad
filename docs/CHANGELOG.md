@@ -4,11 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.2.1] - 2026-12-11
 
 ### Changed
 
 - `riemann-sketchpad-js` no longer checks the minor version of a diagram file: any file from the same major version is accepted without a console warning
+
+### Fixed
+
+- The Label tool no longer gives a point a label already used in the diagram. It now picks the first unused label (A, B, …, Z, AA, …) instead of continuing a counter that was never reset, for example after opening a file or starting a new one
+- File → New and File → Open reset the camera to the Front view (azimuth 0°, elevation 0°) and hide the back face, so a diagram no longer opens seen from the previous diagram's angle
 
 ## [1.2.0] - 2026-12-06
 
