@@ -8,6 +8,8 @@
   A desktop application for creating geometric constructions on the Riemann sphere using compass and straightedge in elliptic geometry.
 </p>
 
+![Screenshot](assets/riemannSketchpad.png)
+
 ## Features
 
 - **Compass-and-straightedge tools** — construct points, lines, segments, circles, angles, and regions on the sphere
@@ -132,8 +134,8 @@ The output will be at `build/jpackage/Riemann Sketchpad.app`.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the version history.
+See [CHANGELOG.md](docs/CHANGELOG.md) for the version history.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [GNU General Public License v3.0](LICENSE).

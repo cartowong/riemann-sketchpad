@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- README: shows the app screenshot, and the changelog link now points at `docs/CHANGELOG.md`
+
+### Fixed
+
+- `LICENSE` file with the GNU General Public License v3.0, the license the About dialog already showed; the README named the wrong license (MIT) and linked to a file that did not exist
+
 ## [1.2.1] - 2026-12-11
 
 ### Changed

@@ -20,6 +20,7 @@
 - **Free-point clamp stays a hair in front.** A point dragged past the edge is placed at radius 1 - 1e-12, so rounding cannot put it on the back hemisphere, where it would vanish and lose its grab target.
 - **A changed `azimuth` or `elevation` attribute moves only that angle** and keeps dragged points; other attributes re-render from the saved positions, as in the Euclid library.
 - **Segments are split at the silhouette** (the app is not); the split is found in 3D, so each piece is wholly front or back.
+- **MIT, not GPL.** The app is GPL v3; the library shares no code with it and is MIT so that sites can embed it freely.
 
 ## Known Issues / Gaps
 

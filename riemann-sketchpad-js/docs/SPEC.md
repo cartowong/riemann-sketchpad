@@ -38,7 +38,7 @@ Everything that is not specific to the sphere is copied from the Euclid library.
 | Outputs | A minified classic script (global `RiemannSketchpad`), an ESM build, and `.d.ts` types |
 | Target | ES2020, current evergreen browsers, no polyfills |
 | npm package | `riemann-sketchpad-js` |
-| License | MIT |
+| License | MIT (the app is GPL v3) |
 | Version | Independent of the app, starting at 1.0.0 |
 | Release | Tags `js-v<version>`; minified file attached to the GitHub Release; `npm publish` run by hand |
 | CI | A separate GitHub Actions job runs tests and build, with path filters so JS-only changes skip the Gradle workflow and app-only changes skip the JS job. Changes to shared fixtures run both. |
