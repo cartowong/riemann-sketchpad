@@ -246,8 +246,8 @@ Implemented per `docs/SPEC.md` §12.7. SVG snapshot tests (`SvgExportSnapshotTes
 
 **Website:** `docs/GETTING_STARTED.md` can now drop the open question about default labels and the advice to start the capture session from a fresh launch. The page text itself does not mention the bug, so it needs no change.
 
-### 8. Camera and back-face setting are not reset by File → Open or File → New
+### ~~8. Camera and back-face setting are not reset by File → Open or File → New~~ (Fixed)
 
-The Azimuth/Elevation camera and **View → Show Back Face** keep their state when a diagram is opened or a new one started, and neither is stored in the file. This may be intended (Euclid Sketchpad does not reset its view either), but it means a diagram can open seen from an odd angle.
+The Azimuth/Elevation camera and **View → Show Back Face** kept their state when a diagram was opened or a new one started, and neither is stored in the file, so a diagram could open seen from an odd angle. Fixed by `SketchpadApp.resetView()`, which **File → New** and a successful **File → Open** call to return the camera to the Front view (azimuth 0°, elevation 0°) and hide the back face. The grid setting is left as it is. A failed Open leaves the view unchanged.
 
-**Website:** the capture steps in `docs/GETTING_STARTED.md` tell the user to check both sliders read 0° and the back face is hidden before every shot. If Open/New start resetting the camera, that check can be shortened to the shots that follow a camera change.
+**Website:** the capture steps in `docs/GETTING_STARTED.md` tell the user to check both sliders read 0° and the back face is hidden before every shot. That check can now be shortened to the shots that follow a camera change.
