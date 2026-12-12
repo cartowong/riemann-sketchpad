@@ -1,8 +1,7 @@
 import type { ColorName, Diagram, Meta, ObjectDef, SizeName, StrokeStyleName, ThicknessName } from "./types";
 
-/** The newest file format this library understands. */
+/** The major version of the files this library reads. The minor version is not checked. */
 export const SUPPORTED_MAJOR = 1;
-export const SUPPORTED_MINOR = 1;
 const APP_NAME = "RiemannSketchpad";
 
 export class DiagramError extends Error {}
@@ -127,13 +126,13 @@ function parseObject(raw: unknown, metadata: Rec): ObjectDef {
   }
 }
 
-function parseVersion(v: unknown): [number, number] {
-  const m = typeof v === "string" ? /^(\d+)(?:\.(\d+))?/.exec(v) : null;
+function parseMajor(v: unknown): number {
+  const m = typeof v === "string" ? /^\d+/.exec(v) : null;
   if (!m) fail(`The file's version ${JSON.stringify(v)} cannot be read.`);
-  return [Number(m[1]), Number(m[2] ?? 0)];
+  return Number(m[0]);
 }
 
-/** Parses and validates a diagram file. Throws DiagramError; warns on a newer minor version. */
+/** Parses and validates a diagram file. Throws DiagramError. */
 export function parseDiagram(input: unknown): Diagram {
   let data = input;
   if (typeof input === "string") {
@@ -145,15 +144,9 @@ export function parseDiagram(input: unknown): Diagram {
   }
   if (!isRec(data)) fail("This file is not a Riemann Sketchpad file.");
   if (data.appName !== APP_NAME) fail("This file is not a Riemann Sketchpad file.");
-  const [major, minor] = parseVersion(data.version);
-  if (major !== SUPPORTED_MAJOR) {
+  if (parseMajor(data.version) !== SUPPORTED_MAJOR) {
     fail(
       `This file was saved with version ${data.version}, but this library reads ${SUPPORTED_MAJOR}.x files.`,
-    );
-  }
-  if (minor > SUPPORTED_MINOR) {
-    console.warn(
-      `riemann-sketchpad: file version ${data.version} is newer than ${SUPPORTED_MAJOR}.${SUPPORTED_MINOR}; rendering anyway.`,
     );
   }
   if (data.model !== "riemann") fail(`Unsupported model ${JSON.stringify(data.model)}; expected "riemann".`);

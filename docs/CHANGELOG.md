@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [1.2.1] - 2026-12-11
 
+### Changed
+
+- `riemann-sketchpad-js` no longer checks the minor version of a diagram file: any file from the same major version is accepted without a console warning
+
 ### Fixed
 
 - The Label tool no longer gives a point a label already used in the diagram. It now picks the first unused label (A, B, …, Z, AA, …) instead of continuing a counter that was never reset, for example after opening a file or starting a new one

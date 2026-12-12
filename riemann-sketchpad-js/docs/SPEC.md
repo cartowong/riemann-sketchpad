@@ -111,15 +111,14 @@ Source of truth: `src/main/kotlin/riemannsketchpad/persistence/DiagramSerializer
 - Point coordinates are `(x, y, z)` on the unit sphere.
 - **The file does not store the camera.** Azimuth and elevation come only from the attributes in §3.1.
 
-Validation follows the Euclid library's rules, against `appName === "RiemannSketchpad"`. The newest format library 1.0.0 understands is 1.1.
+Validation follows the Euclid library's rules, against `appName === "RiemannSketchpad"`. Library 1.0.0 reads 1.x files; the minor version is not checked.
 
 | Condition | Result |
 |---|---|
 | `appName` or `version` missing, or `version` not parseable | Error |
 | `appName` is not `RiemannSketchpad` | Error |
 | Major version differs from the supported major | Error |
-| Same major, minor ≤ supported | Render |
-| Same major, minor > supported | Render with a console warning |
+| Same major, any minor | Render |
 | Unknown object `type` or unknown style value | Error, whatever the version |
 
 ## 5. Frame and sizing
