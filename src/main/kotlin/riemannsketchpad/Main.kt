@@ -1,7 +1,7 @@
 package riemannsketchpad
 
 const val APP_NAME = "RiemannSketchpad"
-const val APP_VERSION = "1.2.1"
+const val APP_VERSION = "2.0.0"
 
 fun main(args: Array<String>) {
     if (args.isNotEmpty() && args[0] == "--export") {

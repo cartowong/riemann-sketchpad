@@ -14,7 +14,16 @@ describe("validation", () => {
     ["another app's appName", { ...ok, appName: "PoincareSketchpad" }, /not a Riemann Sketchpad file/],
     ["version missing", { ...ok, version: undefined }, /version/],
     ["version unparseable", { ...ok, version: "one" }, /version/],
-    ["different major (newer)", { ...ok, version: "2.0.0" }, /2\.0\.0/],
+    ["different major (newer)", { ...ok, version: "3.0.0" }, /3\.0\.0/],
+    ["version 1.x", { ...ok, version: "1.3.0" }, /1\.3\.0/],
+    ["viewport missing", { ...ok, viewport: undefined }, /viewport/],
+    ["viewport not an object", { ...ok, viewport: 5 }, /viewport/],
+    ["azimuth missing", { ...ok, viewport: { elevation: 0 } }, /viewport\.azimuth/],
+    ["elevation not a number", { ...ok, viewport: { azimuth: 0, elevation: "10" } }, /viewport\.elevation/],
+    ["azimuth above 180", { ...ok, viewport: { azimuth: 180.5, elevation: 0 } }, /viewport\.azimuth/],
+    ["azimuth below -180", { ...ok, viewport: { azimuth: -181, elevation: 0 } }, /viewport\.azimuth/],
+    ["elevation above 90", { ...ok, viewport: { azimuth: 0, elevation: 91 } }, /viewport\.elevation/],
+    ["elevation below -90", { ...ok, viewport: { azimuth: 0, elevation: -90.1 } }, /viewport\.elevation/],
     ["different major (older)", { ...ok, version: "0.9.0" }, /0\.9\.0/],
     ["another model", { ...ok, model: "poincare" }, /model/],
     ["unknown object type", file([{ id: 0, type: "Ray" }]), /unknown object type "Ray"/],
@@ -31,16 +40,21 @@ describe("validation", () => {
     expect(() => parseDiagram(input2)).toThrow(message);
   });
 
+  it("reads the viewport, including the limits", () => {
+    expect(parseDiagram({ ...ok, viewport: { azimuth: -180, elevation: 90 } }).viewport).toEqual({ azimuth: -180, elevation: 90 });
+    expect(parseDiagram({ ...ok, viewport: { azimuth: 33.5, elevation: -20 } }).viewport).toEqual({ azimuth: 33.5, elevation: -20 });
+  });
+
   it("accepts every minor version of the same major, without a warning", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    for (const version of ["1.0.0", "1.3.4", "1.99.0"]) {
+    for (const version of ["2.0.0", "2.3.4", "2.99.0"]) {
       expect(parseDiagram({ ...ok, version }).objects).toHaveLength(1);
     }
     expect(warn).not.toHaveBeenCalled();
   });
 
   it("rejects an unknown style value whatever the minor version", () => {
-    const bad = file([fp(0, [0, 0, 1])], { 0: { color: "teal" } }, { version: "1.9.0" });
+    const bad = file([fp(0, [0, 0, 1])], { 0: { color: "teal" } }, { version: "2.9.0" });
     expect(() => parseDiagram(bad)).toThrow(/teal/);
   });
 

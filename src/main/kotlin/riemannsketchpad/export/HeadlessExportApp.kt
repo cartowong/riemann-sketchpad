@@ -5,11 +5,17 @@ import javafx.application.Platform
 import javafx.stage.Stage
 import riemannsketchpad.geometry.SphericalUtils
 import riemannsketchpad.model.GeometricObjectManager
-import riemannsketchpad.model.ManagerState
 import riemannsketchpad.persistence.DiagramSerializer
 import java.io.File
 
 object HeadlessExportApp {
+
+    /** Parses a diagram file and returns its objects with the view matrix of its saved view. */
+    fun loadForExport(json: String): Pair<GeometricObjectManager, DoubleArray> {
+        val manager = GeometricObjectManager()
+        val view = DiagramSerializer.deserialize(json, manager)
+        return manager to SphericalUtils.viewMatrix(view.azimuth, view.elevation)
+    }
 
     fun run(args: Array<String>) {
         if (args.size < 2) {
@@ -46,11 +52,7 @@ class HeadlessApp : Application() {
         try {
             outputDir.mkdirs()
 
-            val json = diagramFile.readText()
-            val manager = GeometricObjectManager()
-            DiagramSerializer.deserialize(json, manager)
-
-            val viewMatrix = SphericalUtils.viewMatrix(0.0, 0.0)
+            val (manager, viewMatrix) = HeadlessExportApp.loadForExport(diagramFile.readText())
             val baseName = diagramFile.nameWithoutExtension
 
             // Canvas export: 700px diameter

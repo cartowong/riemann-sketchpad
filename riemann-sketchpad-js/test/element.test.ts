@@ -268,6 +268,27 @@ describe("camera attributes", () => {
     expect(firstDot(el)).toBeCloseTo(saved, 5);
   });
 
+  it("with no attributes the camera starts at the file's viewport; an attribute wins, and reset() returns to the start", async () => {
+    const withView = inline(file([fp(0, norm(1, 0, 1))], {}, { viewport: { azimuth: 45, elevation: 0 } }));
+    const el = make({ width: "240", "no-grid": "", interactive: "" }, withView);
+    await mount(el);
+    expect([label(el, 0), label(el, 1)]).toEqual(["Azimuth: 45°", "Elevation: 0°"]);
+    el.setView(-60, 40);
+    el.reset();
+    expect([label(el, 0), label(el, 1)]).toEqual(["Azimuth: 45°", "Elevation: 0°"]);
+    const over = make({ width: "240", "no-grid": "", interactive: "", elevation: "10" }, withView);
+    await mount(over);
+    expect([label(over, 0), label(over, 1)]).toEqual(["Azimuth: 45°", "Elevation: 10°"]);
+    over.setView(0, 0);
+    over.reset();
+    expect([label(over, 0), label(over, 1)]).toEqual(["Azimuth: 45°", "Elevation: 10°"]);
+    over.removeAttribute("elevation");
+    expect(label(over, 1)).toBe("Elevation: 0°");
+    over.setView(0, 30);
+    over.reset();
+    expect([label(over, 0), label(over, 1)]).toEqual(["Azimuth: 45°", "Elevation: 0°"]);
+  });
+
   it("setView() and reset() before anything is loaded do nothing", () => {
     expect(() => { make().setView(1, 2); make().reset(); }).not.toThrow();
   });

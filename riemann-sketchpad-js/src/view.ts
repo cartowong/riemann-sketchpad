@@ -51,8 +51,8 @@ export class DiagramView {
     private on: { change?: (d: ChangeDetail) => void; view?: (d: ViewDetail) => void } = {},
   ) {
     this.saved = this.computed = computeAll(diagram.objects);
-    this.azimuth = clampAngle(opts.azimuth, 180, "azimuth");
-    this.elevation = clampAngle(opts.elevation, 90, "elevation");
+    this.azimuth = clampAngle(opts.azimuth ?? diagram.viewport.azimuth, 180, "azimuth");
+    this.elevation = clampAngle(opts.elevation ?? diagram.viewport.elevation, 90, "elevation");
     this.matrix = viewMatrix(this.azimuth, this.elevation);
     this.wrapper.style.cssText = "display:block;width:100%";
     container.append(this.wrapper);
@@ -65,8 +65,8 @@ export class DiagramView {
     }
   }
 
-  /** Puts every free point back where the file saved it, and the camera at the given angles (the initial ones by default). */
-  reset(azimuth: unknown = this.opts.azimuth, elevation: unknown = this.opts.elevation): void {
+  /** Puts every free point back where the file saved it, and the camera at the given angles (the starting view by default). */
+  reset(azimuth: unknown = this.start.azimuth, elevation: unknown = this.start.elevation): void {
     this.free.clear();
     this.computed = this.saved;
     this.setView(azimuth, elevation);
@@ -82,6 +82,19 @@ export class DiagramView {
     this.matrix = viewMatrix(az, el);
     this.refresh();
     if (changed) this.on.view?.({ azimuth: az, elevation: el });
+  }
+
+  /** The starting view: the options' angles where set, else the file's viewport. */
+  get start(): ViewDetail {
+    return {
+      azimuth: this.opts.azimuth ?? this.diagram.viewport.azimuth,
+      elevation: this.opts.elevation ?? this.diagram.viewport.elevation,
+    };
+  }
+
+  /** The camera the file was saved with, in degrees. */
+  get fileView(): ViewDetail {
+    return this.diagram.viewport;
   }
 
   /** The current camera, in degrees. */

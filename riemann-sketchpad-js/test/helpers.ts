@@ -6,7 +6,7 @@ export type Raw = Record<string, unknown>;
 
 /** A diagram file as the app writes it. */
 export function file(objects: Raw[], metadata: Record<string, Raw> = {}, extra: Raw = {}): Raw {
-  return { appName: "RiemannSketchpad", version: "1.1.0", model: "riemann", objects, metadata, ...extra };
+  return { appName: "RiemannSketchpad", version: "2.0.0", model: "riemann", viewport: { azimuth: 0, elevation: 0 }, objects, metadata, ...extra };
 }
 
 export const fp = (id: number, [x, y, z]: Vec3): Raw => ({ id, type: "FreePoint", x, y, z });

@@ -18,7 +18,7 @@
 - **Measurements** — measure spherical distances, angles, circle circumferences, and region areas
 - **Custom constructions** — record a sequence of steps, save it, and reapply it with different inputs
 - **Built-in constructions** — midpoint, perpendicular line, and reflection point
-- **Orthographic projection** — view the sphere from any angle with azimuth/elevation camera controls
+- **Orthographic projection** — view the sphere from any angle with azimuth/elevation camera controls; the view is saved with the diagram
 - **Export** — save diagrams as PNG, SVG, or PDF with canvas or custom crop methods
 - **Undo/redo** — full snapshot-based undo history
 
@@ -121,8 +121,8 @@ Then retry `./gradlew run`. If the issue persists, check for stuck Java processe
 ```
 
 This produces a platform-specific installer:
-- **macOS**: `build/jpackage/RiemannSketchpad-1.2.1.dmg`
-- **Windows**: `build/jpackage/RiemannSketchpad-1.2.1.msi`
+- **macOS**: `build/jpackage/RiemannSketchpad-2.0.0.dmg`
+- **Windows**: `build/jpackage/RiemannSketchpad-2.0.0.msi`
 
 On macOS, you can also build just the `.app` bundle (faster, useful for testing):
 

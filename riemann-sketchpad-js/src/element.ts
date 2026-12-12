@@ -46,15 +46,23 @@ export function defineElement(): void {
       if ((name === "azimuth" || name === "elevation") && this.view && this.queued === "none") {
         // Only the camera moves: dragged points stay where they are.
         const cam = this.view.camera;
-        this.view.setView(name === "azimuth" ? this.angle(name) : cam.azimuth, name === "elevation" ? this.angle(name) : cam.elevation);
+        this.view.setView(
+          name === "azimuth" ? this.startAngle(name) : cam.azimuth,
+          name === "elevation" ? this.startAngle(name) : cam.elevation,
+        );
         return;
       }
       this.queue(name === "src" ? "load" : "render");
     }
 
-    /** Puts every free point back where the file saved it, and the camera at the azimuth and elevation attributes. */
+    /** Puts every free point back where the file saved it, and the camera at the starting view (the attributes, else the file's viewport). */
     reset(): void {
-      this.view?.reset(this.angle("azimuth"), this.angle("elevation"));
+      this.view?.reset(this.startAngle("azimuth"), this.startAngle("elevation"));
+    }
+
+    /** The attribute's angle if set, else the file's. The view's own default would use attributes read at load time. */
+    private startAngle(name: "azimuth" | "elevation"): unknown {
+      return this.angle(name) ?? this.view?.fileView[name];
     }
 
     /** Sets the camera, in degrees. */

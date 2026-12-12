@@ -53,8 +53,8 @@ TypeScript type definitions are included.
 | `width` | Maximum width in CSS pixels. |
 | `height` | Maximum height in CSS pixels. |
 | `interactive` | Present: free and semi-free points can be dragged and the sliders are shown. Absent: a static picture. |
-| `azimuth` | Initial camera azimuth in degrees, -180 to 180. Default 0. Applies in static mode too. |
-| `elevation` | Initial camera elevation in degrees, -90 to 90. Default 0. Applies in static mode too. |
+| `azimuth` | Initial camera azimuth in degrees, -180 to 180. Default: the file's saved view. Applies in static mode too. |
+| `elevation` | Initial camera elevation in degrees, -90 to 90. Default: the file's saved view. Applies in static mode too. |
 | `no-grid` | Present: hide the grid of meridians and parallels, which is drawn by default as in the app. |
 | `back-face` | Present: draw objects on the back hemisphere faintly. By default they are not drawn, as in the app. |
 | `background` | A CSS colour for the area around the sphere. The default is transparent. The sphere itself is always white. |
@@ -79,7 +79,7 @@ Instead of `src`, you can put the JSON inside the element. Use this when the pag
 ```html
 <riemann-diagram width="400" interactive>
   <script type="application/json">
-    { "appName": "RiemannSketchpad", "version": "1.1.0", "model": "riemann", "objects": [ … ], "metadata": { … } }
+    { "appName": "RiemannSketchpad", "version": "2.0.0", "model": "riemann", "viewport": { "azimuth": 0, "elevation": 0 }, "objects": [ … ], "metadata": { … } }
   </script>
 </riemann-diagram>
 ```
@@ -101,7 +101,7 @@ Dragging works with mouse, touch and pen. There is no pan, zoom, or dragging the
 const diagram = document.querySelector("riemann-diagram");
 
 diagram.setView(40, 25);  // camera azimuth and elevation, in degrees
-diagram.reset();          // saved point positions, and the camera of the current azimuth/elevation attributes
+diagram.reset();          // saved point positions, and the starting view (the azimuth/elevation attributes where set, else the file's saved view)
 
 diagram.addEventListener("load",   () => { /* rendered */ });
 diagram.addEventListener("change", (e) => { /* e.detail = { id, x, y, z } while a point is dragged */ });
@@ -109,7 +109,7 @@ diagram.addEventListener("view",   (e) => { /* e.detail = { azimuth, elevation }
 diagram.addEventListener("error",  (e) => { /* e.detail.message */ });
 ```
 
-`azimuth` and `elevation` are initial values. Moving a slider does not rewrite them. Changing one from script moves the camera and its slider.
+`azimuth` and `elevation` are initial values; where one is not set, the file's saved view supplies it. Moving a slider does not rewrite them. Changing one from script moves the camera and its slider.
 
 ## JavaScript API
 
@@ -138,7 +138,7 @@ The library reads the `appName`, `version` and `model` fields that Riemann Sketc
 | Different major version | Error. |
 | Same major version, any minor version | Rendered. If the file uses an object type or style the library does not know, it is an error: update the library. |
 
-Version 1.0.0 reads files saved by Riemann Sketchpad 1.x. The file does not store the camera, so the view always comes from the attributes.
+Version 1.0.0 reads files saved by Riemann Sketchpad 2.x and rejects 1.x files. Every file stores its view as `"viewport": { "azimuth", "elevation" }` (degrees, -180 to 180 and -90 to 90); a file without a valid one is an error. That view is the starting view, so a diagram with no attributes matches the app's export. An `azimuth` or `elevation` attribute (or option) replaces the saved value for that angle only.
 
 ## What is drawn
 

@@ -39,9 +39,16 @@ export type ObjectDef = Base &
     | { type: "Region"; pointIds: number[] }
   );
 
+export interface Viewport {
+  azimuth: number;
+  elevation: number;
+}
+
 /** A parsed diagram: objects in ascending id order. */
 export interface Diagram {
   objects: ObjectDef[];
+  /** The camera the file was saved with, in degrees. */
+  viewport: Viewport;
 }
 
 export type Kind = "point" | "geodesic" | "circle" | "angle" | "region";
