@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.0.1] - 2026-12-13
+
+### Fixed
+
+- The Azimuth and Elevation labels above the canvas showed "Azimuth:..." and "Elevation:..." in the default window, hiding the angle; the sliders now shrink instead, and each label keeps a fixed width so the sliders do not shift while dragging
+- The close button ("X") of the Object List, Custom Constructions and Measurements tables sat next to the title instead of at the right edge
+- The "Show hidden objects" checkbox is above the Object List title row, as the spec describes, instead of below it
+
 ## [2.0.0] - 2026-12-12
 
 **Breaking:** diagram and construction files from 1.x no longer open. Diagram files now must contain the saved view.
