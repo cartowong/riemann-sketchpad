@@ -55,6 +55,21 @@ class SketchpadApp : Application() {
     private lateinit var constructionsMenuItem: MenuItem
     private lateinit var measurementsMenuItem: MenuItem
 
+    private var sliderLabels: List<Pair<Label, String>> = emptyList()
+
+    /** Pins each camera slider label to the width of its widest text (needs CSS, so call after show). */
+    private fun fixSliderLabelWidths() {
+        for ((label, widest) in sliderLabels) {
+            val current = label.text
+            label.applyCss()
+            label.text = widest
+            val w = label.prefWidth(-1.0)
+            label.text = current
+            label.prefWidth = w
+            label.minWidth = w
+        }
+    }
+
     override fun start(stage: Stage) {
         Application.setUserAgentStylesheet(PrimerLight().userAgentStylesheet)
 
@@ -72,6 +87,15 @@ class SketchpadApp : Application() {
         elSlider.prefWidth = 200.0
         elSlider.valueProperty().bindBidirectional(canvas.elevationProperty)
         elSlider.valueProperty().addListener { _, _, v -> elLabel.text = "Elevation: ${v.toInt()}°" }
+
+        // In a narrow centre column the sliders shrink, never the labels: a label
+        // cut to "Azimuth:..." hides the angle. fixSliderLabelWidths() later pins
+        // each label to its widest text so the sliders don't shift while dragging.
+        azLabel.minWidth = javafx.scene.layout.Region.USE_PREF_SIZE
+        elLabel.minWidth = javafx.scene.layout.Region.USE_PREF_SIZE
+        azSlider.minWidth = 60.0
+        elSlider.minWidth = 60.0
+        sliderLabels = listOf(azLabel to "Azimuth: -180°", elLabel to "Elevation: -90°")
 
         val sliderBox = HBox(10.0, azLabel, azSlider, elLabel, elSlider)
         sliderBox.alignment = Pos.CENTER_LEFT
@@ -168,6 +192,7 @@ class SketchpadApp : Application() {
         }
 
         stage.show()
+        fixSliderLabelWidths()
 
         // Initial state
         undoManager.checkpoint()

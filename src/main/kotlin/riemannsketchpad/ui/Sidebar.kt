@@ -49,6 +49,7 @@ class ObjectListPane(
         header.padding = Insets(4.0, 8.0, 4.0, 8.0)
         val titleLabel = Label("Object List")
         titleLabel.styleClass.add("sidebar-header")
+        titleLabel.maxWidth = Double.MAX_VALUE
         HBox.setHgrow(titleLabel, Priority.ALWAYS)
         val closeBtn = Button("X")
         closeBtn.styleClass.add("delete-button")
@@ -225,7 +226,7 @@ class ObjectListPane(
         })
 
         VBox.setVgrow(tableView, Priority.ALWAYS)
-        children.addAll(header, showHiddenBox, tableView)
+        children.addAll(showHiddenBox, header, tableView)
     }
 
     private var suppressSelectionSync = false
@@ -308,6 +309,7 @@ class ConstructionsPane(
         header.padding = Insets(4.0, 8.0, 4.0, 8.0)
         val titleLabel = Label("Custom Constructions")
         titleLabel.styleClass.add("sidebar-header")
+        titleLabel.maxWidth = Double.MAX_VALUE
         HBox.setHgrow(titleLabel, Priority.ALWAYS)
         val closeBtn = Button("X")
         closeBtn.styleClass.add("delete-button")
@@ -406,6 +408,7 @@ class MeasurementsPane(
         header.padding = Insets(4.0, 8.0, 4.0, 8.0)
         val titleLabel = Label("Measurements")
         titleLabel.styleClass.add("sidebar-header")
+        titleLabel.maxWidth = Double.MAX_VALUE
         HBox.setHgrow(titleLabel, Priority.ALWAYS)
         val closeBtn = Button("X")
         closeBtn.styleClass.add("delete-button")
