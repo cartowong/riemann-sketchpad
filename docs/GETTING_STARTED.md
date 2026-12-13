@@ -8,7 +8,8 @@ The Download page and the site navigation are planned in [DOWNLOAD_PAGE.md](DOWN
 
 - Text: drafted. Every UI name, menu item, shortcut, hint and table column was checked against the source code (`ui/SketchpadApp.kt`, `ui/SphereCanvasPane.kt`, `ui/Sidebar.kt`, `ui/Toolbar.kt`, the tools, `export/ExportDialog.kt`). It has not yet been followed click by click in the running app.
 - Stage diagrams: written to `docs/getting-started/` (see [Stage files](#stage-files)). All load through `DiagramSerializer`, every object is defined, and the measurements quoted below are the app's own output.
-- Screenshots: **not yet captured.** 17 are needed, listed in [Capturing the screenshots](#capturing-the-screenshots).
+- Screenshots: **captured** (2026-12-13), all 17, in `docs/images/getting-started/`, from the installed 2.0.1 app at 1× (not Retina). Canvas shots were trimmed afterwards so the sphere (530 px across) sits in the same place in each: 3, 4, 5, 8 and 17 are 570×570; 6 and 7 are 558×607; 9 is 570×586 (to fit the menu); 11 and 12 are 1005×656; 14 is 570×584 (to fit the hint). Where a capture was too tight the margin was filled with the canvas gray (232, 232, 232).
+- Checked during capture: the gray dot shows at the upper crossing (shot 4); the perpendicular preview passes through C and the hint reads "Input 2: select a geodesic" (shot 14). The preview is drawn as a thin, pale orange-red line, and the hovered side AB turns blue.
 - Page: not yet built.
 
 **Conventions for the page**
@@ -100,23 +101,25 @@ You are looking at one side of the sphere. Turn it to see the rest.
 
 The gray grid of meridians and parallels shows how the sphere is turned. **View → Hide Grid** (⌘G) turns it off.
 
-Objects on the far side of the sphere are hidden. Show them:
+3. Turn the sphere until **Azimuth** reads about 30° and **Elevation** about −21°.
 
-3. Choose **View → Show Back Face** (⌘B).
+[Screenshot: `06-back-face.png` — The sliders at Azimuth 30° and Elevation −21°, and the triangle and circles seen from the side; the circles stop where they run round the back of the sphere.]
+
+Objects on the far side of the sphere are hidden, so the circles stop at the edge. Show the far side:
+
+4. Choose **View → Show Back Face** (⌘B).
 
 The parts of the circles that run round the back now appear faintly.
 
-[Screenshot: `06-back-face.png` — The triangle and circles seen straight on, with the parts of the circles behind the sphere drawn faintly at the bottom.]
-
-[Screenshot: `07-turned.png` — The sliders at Azimuth 30° and Elevation −20°, and the same construction seen from the side, with the back of the circles drawn faintly.]
+[Screenshot: `07-turned.png` — The same view with the back face shown: the parts of the circles behind the sphere are drawn faintly.]
 
 You can drag a point only where it faces you. To move a point to the far side, turn the sphere first.
 
-4. Set both sliders back to 0°, and choose **View → Hide Back Face** (⌘B).
+5. Set both sliders back to 0°, and choose **View → Hide Back Face** (⌘B).
 
 Try turning the sphere here:
 
-[Live diagram: `docs/getting-started/stage-3-triangle.json`, interactive, `azimuth="30" elevation="-20" back-face`, with a Reset button. Alt text: Triangle ABC and its two circles seen from the side of the sphere, with the back of the circles drawn faintly; the sliders turn the sphere.]
+[Live diagram: `docs/getting-started/stage-3-triangle.json`, interactive, `azimuth="30" elevation="-21" back-face`, with a Reset button. Alt text: Triangle ABC and its two circles seen from the side of the sphere, with the back of the circles drawn faintly; the sliders turn the sphere.]
 
 > **Tip.** Turning the sphere cannot be undone, but the view is saved with the file. **File → Open** shows the diagram turned the way it was when you saved it.
 
@@ -313,7 +316,8 @@ Measurements, as the app shows them (`MeasurementUtils.measureLabel`):
 How they were checked (2026-12-06), with a throwaway JUnit test since removed:
 
 - Each file was loaded with `DiagramSerializer.deserialize`; every object is defined, and the labels, coordinates and measurements are those in the tables above.
-- Each was exported with `ExportRenderer.exportSvg` at Azimuth 0°/Elevation 0° and at several turned views, and the pictures were looked at. Labels sit clear of the lines. At Azimuth 30°, Elevation −20° all three labels stay on the visible side; at Azimuth 40°, Elevation 25° the A label falls off the edge, which is why `07-turned.png` uses the former.
+- Each was exported with `ExportRenderer.exportSvg` at Azimuth 0°/Elevation 0° and at several turned views, and the pictures were looked at. Labels sit clear of the lines. At Azimuth 30°, Elevation −20° all three labels stay on the visible side; at Azimuth 40°, Elevation 25° the A label falls off the edge, which is why `06-back-face.png` and `07-turned.png` use the former (captured at −21°, as the slider skips −20°).
+- Seen straight on (0°/0°), the parts of the main triangle's circles that run round the back stay within 0.4% of the sphere's radius of the silhouette (deepest z = −0.09), so **Show Back Face** changes nothing visible. That is why shots 6 and 7 are a before/after pair at the turned view, not a straight-on back-face shot.
 - `equilateralTriangle.json` was loaded with `ConstructionSerializer.loadConstruction` (inputs `[Point, Point]`) and applied with `ConstructionApplicator` to points 8 and 9 of `stage-6-applied.json`; the objects it produced are identical to ids 10–15 of that file, with the same circles hidden.
 
 The files were written by a script, not saved by the app. They contain only the fields that differ from the defaults, so a file saved by the app from the same state will list more fields. The label offsets (screen pixels from the point) are hand-picked; labels made in the app start at (10, −10), up and to the right.
@@ -343,14 +347,14 @@ Captured by hand on macOS. Save each file under `docs/images/getting-started/` w
 | 3 | `03-segment.png` | `stage-1-segment.json` | – | Canvas |
 | 4 | `04-intersection.png` | `stage-2-circles.json` | Click **Point**, hover the upper crossing until the gray dot shows | Canvas, with pointer |
 | 5 | `05-triangle.png` | `stage-3-triangle.json` | – | Canvas |
-| 6 | `06-back-face.png` | same | **View → Show Back Face** (⌘B) | Canvas |
-| 7 | `07-turned.png` | same, back face still shown | Drag **Azimuth** until its label reads **30°** and **Elevation** until it reads **−20°** | The slider row and the canvas together |
+| 6 | `06-back-face.png` | same | Drag **Azimuth** until its label reads **30°** and **Elevation** until it reads **−21°** (the slider skips −20°); back face still hidden | The slider row and the canvas together |
+| 7 | `07-turned.png` | same view | **View → Show Back Face** (⌘B) | Same framing as shot 6 |
 | – | – | – | Drag both sliders back to **0°** (or relaunch), **View → Hide Back Face** (⌘B) | – |
 | 8 | `08-hidden.png` | `stage-3b-hidden.json` | – | Canvas |
 | 9 | `09-style-menu.png` | same | **Select**: click side AB, ⌘-click AC and BC; right-click on the canvas, hover **Color** so its submenu opens | Canvas with the open menu |
 | 10 | `10-object-list.png` | `stage-4-tidy.json` | Tick **Show hidden objects** | Object List pane |
-| 11 | `11-measure.png` | `stage-5-measured.json` | – | Canvas and the Measurements table together (drag across from the sphere to the right edge of the window) |
-| 12 | `12-right-angles.png` | `stage-5b-right-angles.json` | – | Same framing as shot 11 |
+| 11 | `11-measure.png` | `stage-5-measured.json` | Hide **Custom Constructions** (its X) so the Measurements table fills the right pane | The centre column (toolbar, sliders, canvas) and the Measurements table together, from the left edge of the centre column to the right edge of the window |
+| 12 | `12-right-angles.png` | `stage-5b-right-angles.json` | **Custom Constructions** still hidden; show it again (**View** menu) after this shot | Same framing as shot 11 |
 | 13 | `13-export.png` | `stage-5-measured.json` | **File → Export**; it opens on **Canvas** and **PNG** with **Include grid** ticked; leave it so | The Export window (drag over it) |
 | 14 | `14-perpendicular.png` | same | Close the Export window. **Construction → Perpendicular Line**, click C, hover side AB near its middle until the orange preview shows | Canvas including the hint line, with pointer |
 | 15 | `15-recording.png` | `recording-start.json` | **Construction → Start Recording** (⌘R); with **Segment** click point 0 then point 1; with **Circle** click 0 then 1, then 1 then 0 | Canvas including the orange border and the banner |
@@ -370,7 +374,6 @@ These could not be confirmed from the code; the capture session should check the
 
 - That following sections 1–7 click by click gives the states in the stage files. In particular, that a reader's own A and B, placed "a few centimetres apart", give a triangle whose upper crossing is on the front of the sphere (it is, unless the points are placed near the edge).
 - Section 5, step 6: that dragging B towards the right edge reaches sides of 1.57 while C stays on the front. By calculation it does (with A where the stage file has it, B near (0.85, −0.30, 0.43) puts C near (0.12, 0.91, 0.40)), but a reader's own triangle may differ. The page could instead say "Open `stage-5b-right-angles.json`" if this proves awkward; the file would then need a download link.
-- Section 7: that the perpendicular from C to AB is previewed in orange over the side (the preview passes `isConstructionPreview = true`, colour `#FF5722`).
 - Default labels continue across **File → New** and **File → Open** in one session and ignore labels already in use. This is a bug, recorded in `docs/HANDOFF.md` (Known Issues 7) together with what the page should change once it is fixed. Until then the page does not mention it; the "rename" bullet in section 4 covers fixing a wrong letter, and the capture session should start from a fresh launch.
 - The angle-order tip says 289.5° for the reversed angle (360° − 70.5°). Check once in the app.
 
@@ -382,4 +385,4 @@ These could not be confirmed from the code; the capture session should check the
 - `02-toolbar.png`: the buttons show icons only and have no tooltips, so the page should name the tools, for example with labels under the image. Toolbar icons are available at `src/main/resources/icons/*.png` (24×24) if the page wants them inline next to tool names; there are eight (no `ray.png`).
 - Live diagrams use the same `<riemann-diagram>` element and `docs/riemann-sketchpad-js/riemann-sketchpad.min.js` as the Home page. Unlike `<euclid-diagram>` there is no `bounds` attribute: the figure is always the whole sphere plus a 20-pixel margin, square. With `interactive`, the element adds its own Azimuth and Elevation sliders under the figure, so allow for that height in the pinned stage. Reset buttons work through Euclid's `site.js` unchanged (`data-reset` calls the element's `reset()`), which also restores the camera from the `azimuth`/`elevation` attributes.
 - Live-diagram candidates: the three marked in the text are the important ones (section 1 drag, section 2 turn, section 5 right angles). As on the Euclid page, any stage file can also be a live figure in the pinned stage; `stage-6-applied.json` makes a good one for the end. riemann-sketchpad-js does not draw measurements, so the right-angle figure needs its caption to say what the numbers would be.
-- The live figure in section 2 should carry `back-face` and start turned (`azimuth="30" elevation="-20"`), so it shows at a glance what the section is about.
+- The live figure in section 2 should carry `back-face` and start turned (`azimuth="30" elevation="-21"`, the view of shots 6 and 7), so it shows at a glance what the section is about.
