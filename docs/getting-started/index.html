@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting started — Riemann Sketchpad</title>
+<meta name="description" content="Draw an equilateral triangle on a sphere, measure it, find that its angles add up to more than 180°, and turn it into a construction you can reuse.">
+<link rel="icon" type="image/png" href="../images/app-icon.png">
+<link rel="stylesheet" href="../site.css">
+<script src="../riemann-sketchpad-js/riemann-sketchpad.min.js" defer></script>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<header class="nav">
+    <div class="wrap nav-in">
+        <a class="brand" href="../index.html"><img src="../images/app-icon.svg" alt="" width="30" height="30">Riemann Sketchpad</a>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../getting-started/index.html" aria-current="page">Getting Started</a></li>
+                <li><a href="../download/index.html">Download</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+<div class="gs-open">
+    <div class="wrap gs-intro">
+        <h1>Getting started</h1>
+        <p>In about ten minutes you will draw an equilateral triangle the way Euclid did in the first proposition of the <em>Elements</em>, but on a sphere. You will turn the sphere to look at it from the side, measure it, and find that its angles add up to more than 180°. Then you will save it and turn it into a construction you can reuse.</p>
+        <p>If you have not installed Riemann Sketchpad yet, <a href="../download/index.html">download it</a> first. Shortcuts on this page are written for macOS; on Windows, use Ctrl in place of ⌘.</p>
+    </div>
+</div>
+
+<section class="gs-window" aria-labelledby="the-window">
+    <div class="wrap">
+        <h2 id="the-window">The window</h2>
+        <figure class="winfig">
+            <img src="../images/getting-started/01-window.png" width="1440" height="748" alt="The Riemann Sketchpad window with a triangle on the sphere and all three tables filled in.">
+            <span class="mark" style="left:35%;top:6.3%" aria-hidden="true">1</span>
+            <span class="mark" style="left:65.6%;top:12.4%" aria-hidden="true">2</span>
+            <span class="mark" style="left:49.7%;top:17.9%" aria-hidden="true">3</span>
+            <span class="mark" style="left:33%;top:30%" aria-hidden="true">4</span>
+            <span class="mark" style="left:20.8%;top:85.6%" aria-hidden="true">5</span>
+            <span class="mark" style="left:91.7%;top:30.7%" aria-hidden="true">6</span>
+            <span class="mark" style="left:85%;top:76%" aria-hidden="true">7</span>
+        </figure>
+        <ol class="legend">
+            <li><span><strong>Menu bar</strong> — File, Action, Construction, Style, View, About.</span></li>
+            <li><span><strong>Toolbar</strong> — the eight drawing tools.</span></li>
+            <li><span><strong>Camera</strong> — the <strong>Azimuth</strong> and <strong>Elevation</strong> sliders, which turn the sphere.</span></li>
+            <li><span><strong>Canvas</strong> — the sphere, where you draw.</span></li>
+            <li><span><strong>Object List</strong> — every object in the diagram, one per row.</span></li>
+            <li><span><strong>Custom Constructions</strong> — constructions you have loaded.</span></li>
+            <li><span><strong>Measurements</strong> — lengths, angles and areas you have asked for.</span></li>
+        </ol>
+        <div class="tools">
+            <div>
+                <p>The tools, from left to right, are <strong>Select</strong>, <strong>Point</strong>, <strong>Segment</strong>, <strong>Line</strong>, <strong>Circle</strong>, <strong>Angle</strong>, <strong>Region</strong> and <strong>Label</strong>.</p>
+                <p>There is no Ray tool. On a sphere a line has no end: it runs all the way round and comes back to where it started.</p>
+            </div>
+            <figure><img src="../images/getting-started/02-toolbar.png" width="460" height="58" alt="The toolbar with its eight tool buttons."></figure>
+        </div>
+    </div>
+</section>
+
+<div class="tracks">
+<div class="text">
+
+    <section class="beat has-h2" id="b1" data-sec="1" data-title="Draw an equilateral triangle" data-cap="State after step 3: A and B labelled, segment AB.">
+        <h2>1. Draw an equilateral triangle</h2>
+        <p>Start with a segment.</p>
+        <ol>
+            <li>Click <strong>Point</strong>, then click two places on the front of the sphere, a few centimetres apart.</li>
+            <li>Click <strong>Label</strong>, then click the left point and the right point. They are named A and B.</li>
+            <li>Click <strong>Segment</strong>. Click A, then B.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part" data-frame="f1" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/03-segment.png" width="570" height="570" alt="Points A and B on the sphere joined by a slightly curved segment."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Points A and B on the sphere joined by a slightly curved segment.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f1" data-order="1" style="--n:2;--share:0.5;--ar:1">
+            <div class="media"><riemann-diagram src="stage-1-segment.json" id="live1" interactive alt="Points A and B on the sphere joined by a segment; both points can be dragged and the sphere can be turned with the sliders."></riemann-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live1">Reset</button></figcaption>
+        </figure>
+        </div>
+        <p>The segment is the shortest path between A and B on the sphere, part of a great circle. Seen straight on it looks curved.</p>
+    </section>
+    <section class="beat" id="b2" data-sec="1" data-title="Draw an equilateral triangle" data-cap="State after step 5: both circles drawn. Step 6 adds the crossing.">
+        <p>Now draw two circles, each centered on one end of the segment and passing through the other.</p>
+        <ol start="4">
+            <li>Click <strong>Circle</strong>. Click A (the center), then B (a point on the circle).</li>
+            <li>Click B, then A.</li>
+        </ol>
+        <p>The circles cross at two places. Each crossing is a point you can build on.</p>
+        <ol start="6">
+            <li>Click <strong>Point</strong> and move the pointer to the upper crossing. A gray dot appears when you are close enough. Click it.</li>
+            <li>Click <strong>Label</strong>, then click the new point. It is named C.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part" data-frame="f2" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/04-intersection.png" width="570" height="570" alt="Two overlapping circles on the sphere with a gray dot under the pointer at their upper crossing."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Two overlapping circles on the sphere with a gray dot under the pointer at their upper crossing.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f2" data-order="1" style="--n:2;--share:0.5;--ar:1">
+            <div class="media"><riemann-diagram src="stage-2-circles.json" id="live2" interactive alt="Segment AB with two circles on the sphere, each centered on one end and passing through the other; points A and B can be dragged."></riemann-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live2">Reset</button></figcaption>
+        </figure>
+        </div>
+    </section>
+    <section class="beat" id="b3" data-sec="1" data-title="Draw an equilateral triangle" data-cap="State after step 8: C and sides AC, BC added.">
+        <ol start="8">
+            <li>Click <strong>Segment</strong>. Click A, then C. Click B, then C.</li>
+        </ol>
+        <figure class="part" data-frame="f3" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/05-triangle.png" width="570" height="570" alt="Triangle ABC drawn inside two overlapping circles on the sphere."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Triangle ABC drawn inside two overlapping circles on the sphere.</span></span></figcaption>
+        </figure>
+        <p>All three sides are radii of equal circles, so the triangle is equilateral. It also stays equilateral:</p>
+        <ol start="9">
+            <li>Click <strong>Select</strong> and drag A or B.</li>
+        </ol>
+        <p>The circles, point C and the triangle follow. C cannot be dragged, because it is defined by the circles. Try it here:</p>
+        <figure class="part live" data-frame="f3" data-order="1" style="--n:2;--share:0.5;--ar:1">
+            <div class="media"><riemann-diagram src="stage-3-triangle.json" id="live3" interactive alt="Triangle ABC inside two overlapping circles on a sphere; points A and B can be dragged, and the sphere can be turned with the sliders."></riemann-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live3">Reset</button></figcaption>
+        </figure>
+        <div class="tip"><p><strong>Tip — undo and cancel.</strong> <strong>Action → Undo</strong> (⌘Z) takes back the last step, and Esc cancels a shape you have started.</p></div>
+        <div class="tip"><p><strong>Tip — points that slide.</strong> Click a line, a segment or a circle with the <strong>Point</strong> tool to make a point that stays on it and can be dragged along it. The other drawing tools do the same when you click a line or a circle, and any of them makes a new point when you click empty space on the sphere.</p></div>
+    </section>
+    <section class="beat has-h2" id="b4" data-sec="2" data-title="Turn the sphere" data-cap="State after step 3: Azimuth 30°, Elevation −21°, back face hidden.">
+        <h2>2. Turn the sphere</h2>
+        <p>You are looking at one side of the sphere. Turn it to see the rest.</p>
+        <ol>
+            <li>Drag the <strong>Azimuth</strong> slider to turn the sphere left and right, and the <strong>Elevation</strong> slider to tip it towards or away from you.</li>
+            <li>Or hold Space and drag on the canvas.</li>
+        </ol>
+        <p>The gray grid of meridians and parallels shows how the sphere is turned. <strong>View → Hide Grid</strong> (⌘G) turns it off.</p>
+        <ol start="3">
+            <li>Turn the sphere until <strong>Azimuth</strong> reads about 30° and <strong>Elevation</strong> about −21°.</li>
+        </ol>
+        <figure class="part" data-frame="f4" data-order="1">
+            <div class="media"><img src="../images/getting-started/06-back-face.png" width="558" height="607" alt="The sliders at Azimuth 30° and Elevation −21°, and the triangle and circles seen from the side; the circles stop where they run round the back of the sphere."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The sliders at Azimuth 30° and Elevation −21°, and the triangle and circles seen from the side; the circles stop where they run round the back of the sphere.</span></span></figcaption>
+        </figure>
+    </section>
+    <section class="beat" id="b5" data-sec="2" data-title="Turn the sphere" data-cap="The same view with the back face shown.">
+        <p>Objects on the far side of the sphere are hidden, so the circles stop at the edge. Show the far side:</p>
+        <ol start="4">
+            <li>Choose <strong>View → Show Back Face</strong> (⌘B).</li>
+        </ol>
+        <p>The parts of the circles that run round the back now appear faintly.</p>
+        <figure class="part" data-frame="f5" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/07-turned.png" width="558" height="607" alt="The same view with the back face shown: the parts of the circles behind the sphere are drawn faintly."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The same view with the back face shown: the parts of the circles behind the sphere are drawn faintly.</span></span></figcaption>
+        </figure>
+        <p>You can drag a point only where it faces you. To move a point to the far side, turn the sphere first.</p>
+        <ol start="5">
+            <li>Set both sliders back to 0°, and choose <strong>View → Hide Back Face</strong> (⌘B).</li>
+        </ol>
+        <p>Try turning the sphere here:</p>
+        <figure class="part live" data-frame="f5" data-order="1" style="--n:2;--share:0.5;--ar:1">
+            <div class="media"><riemann-diagram src="stage-3-triangle.json" id="live3b" interactive azimuth="30" elevation="-21" back-face alt="Triangle ABC and its two circles seen from the side of the sphere, with the back of the circles drawn faintly; the sliders turn the sphere."></riemann-diagram></div>
+            <figcaption><span><b>Live</b> Turn the sphere with the sliders.</span><button type="button" class="btn quiet" data-reset="live3b">Reset</button></figcaption>
+        </figure>
+        <div class="tip"><p><strong>Tip.</strong> Turning the sphere cannot be undone, but the view is saved with the file. <strong>File → Open</strong> shows the diagram turned the way it was when you saved it.</p></div>
+    </section>
+    <section class="beat has-h2" id="b6" data-sec="3" data-title="Tidy up" data-cap="State after step 2: circles hidden, still part of the construction.">
+        <h2>3. Tidy up</h2>
+        <p>The circles have done their job. Hide them.</p>
+        <ol>
+            <li>Click <strong>Select</strong>. Click one circle, then hold ⌘ and click the other.</li>
+            <li>Choose <strong>Action → Hide</strong> (⌘I).</li>
+        </ol>
+        <div class="pair">
+        <figure class="part" data-frame="f6" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/08-hidden.png" width="570" height="570" alt="Triangle ABC on the sphere with the circles hidden."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Triangle ABC on the sphere with the circles hidden.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f6" data-order="1" style="--n:2;--share:0.5;--ar:1">
+            <div class="media"><riemann-diagram src="stage-3b-hidden.json" id="live3c" interactive alt="Triangle ABC on the sphere with the circles hidden; points A and B can be dragged, and C still follows."></riemann-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live3c">Reset</button></figcaption>
+        </figure>
+        </div>
+        <p>Hide, do not delete. A hidden object is still part of the construction, so C is still where the circles cross. <strong>Action → Delete</strong> (or press Delete) removes an object together with everything built from it, after asking you to confirm: deleting a circle would take C and two sides of the triangle with it.</p>
+    </section>
+    <section class="beat" id="b7" data-sec="3" data-title="Tidy up" data-cap="State after step 5: sides red and thick.">
+        <p>Next, make the triangle stand out.</p>
+        <ol start="3">
+            <li>Click one side, then hold ⌘ and click the other two.</li>
+            <li>Right-click the canvas. Choose <strong>Color → Red</strong>.</li>
+            <li>Right-click again. Choose <strong>Stroke Thickness → Thick</strong>.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part" data-frame="f7" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/09-style-menu.png" width="570" height="586" alt="Three selected sides of the triangle with the right-click menu open on Color."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Three selected sides of the triangle with the right-click menu open on Color.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f7" data-order="1" style="--n:2;--share:0.5;--ar:1">
+            <div class="media"><riemann-diagram src="stage-4-tidy.json" id="live4" interactive alt="Triangle ABC on the sphere with red, thick sides; points A and B can be dragged."></riemann-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live4">Reset</button></figcaption>
+        </figure>
+        </div>
+        <p>The right-click menu appears when everything selected is the same kind of object. The <strong>Style</strong> menu offers the same choices; segments and lines are under <strong>Style → Geodesic</strong>.</p>
+        <div class="tip"><p><strong>Tip.</strong> With nothing selected, the <strong>Style</strong> menu sets the style for objects you draw from then on.</p></div>
+    </section>
+    <section class="beat has-h2" id="b8" data-sec="4" data-title="The Object List" data-cap="The Object List for the tidied triangle.">
+        <h2>4. The Object List</h2>
+        <p>The table on the left lists every object in the diagram. Each row shows the object's <strong>ID</strong>, its <strong>Type</strong>, the IDs of its <strong>Parents</strong> (the objects it was built from), and its <strong>Label</strong>.</p>
+        <ul>
+            <li>Click a row to select the object on the canvas. Hold ⌘ to select several.</li>
+            <li>Untick <strong>Show</strong> to hide an object.</li>
+            <li>Tick <strong>Show hidden objects</strong> above the table to list hidden objects again. Tick an object's <strong>Show</strong> box to bring it back.</li>
+            <li>Double-click a <strong>Label</strong> cell to rename the object.</li>
+            <li>Click <strong>X</strong> in the <strong>Del</strong> column to delete an object and everything built from it.</li>
+        </ul>
+        <figure class="part" data-frame="f8" data-order="1">
+            <div class="media"><img src="../images/getting-started/10-object-list.png" width="426" height="408" alt="The Object List with &quot;Show hidden objects&quot; ticked; the two circle rows have their Show boxes unticked."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The Object List with &quot;Show hidden objects&quot; ticked; the two circle rows have their Show boxes unticked.</span></span></figcaption>
+        </figure>
+    </section>
+    <section class="beat has-h2" id="b9" data-sec="5" data-title="Measure" data-cap="State after step 5: region, three angles and seven measurements.">
+        <h2>5. Measure</h2>
+        <p>First give the triangle an interior and mark its angles.</p>
+        <ol>
+            <li>Click <strong>Region</strong>. Click A, B and C, then click A again to close the shape.</li>
+            <li>Click <strong>Angle</strong>. Click A, then B, then C. This marks the angle at B.</li>
+            <li>Mark the other two angles the same way: click B, C, A for the angle at C, and C, A, B for the angle at A.</li>
+        </ol>
+        <p>Now measure.</p>
+        <ol start="4">
+            <li>Click <strong>Select</strong>. Click a side, then hold ⌘ and click the other two sides, the three angle marks, and the inside of the triangle.</li>
+            <li>Choose <strong>Action → Measure</strong> (⌘M).</li>
+        </ol>
+        <p>The <strong>Measurements</strong> table on the right shows the length of each side, the three angles, and the area.</p>
+        <figure class="part" data-frame="f9" data-order="1">
+            <div class="media"><img src="../images/getting-started/11-measure.png" width="1005" height="656" alt="The filled triangle with three angle marks, beside the Measurements table showing three lengths of 1.05, three angles of 70.5° and an area of 0.55."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The filled triangle with three angle marks, beside the Measurements table showing three lengths of 1.05, three angles of 70.5° and an area of 0.55.</span></span></figcaption>
+        </figure>
+        <p>Each angle is about 70.5°, not 60°, so the three add up to about 211.6°. On a sphere every triangle's angles add up to more than 180°.</p>
+        <p>Lengths and areas are measured on a sphere of radius 1. A length of 1.05 means the side covers about 60° of a great circle; a whole great circle measures 6.28. The area is exactly the extra angle: 211.6° − 180° = 31.6°, which is 0.55 in radians.</p>
+    </section>
+    <section class="beat" id="b10" data-sec="5" data-title="Measure" data-cap="State after step 6: a triangle with three right angles.">
+        <ol start="6">
+            <li>Drag B away from A, towards the right edge of the sphere. The sides, the angles and the area all grow together.</li>
+        </ol>
+        <p>When the sides reach 1.57, a quarter of a great circle, each angle is 90.0°: a triangle with three right angles. Its area, 1.57, is one eighth of the whole sphere.</p>
+        <figure class="part" data-frame="f10" data-order="1">
+            <div class="media"><img src="../images/getting-started/12-right-angles.png" width="1005" height="656" alt="A larger red triangle filling most of the front of the sphere, beside the Measurements table showing three lengths of 1.57, three angles of 90.0° and an area of 1.57."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">A larger red triangle filling most of the front of the sphere, beside the Measurements table showing three lengths of 1.57, three angles of 90.0° and an area of 1.57.</span></span></figcaption>
+        </figure>
+    </section>
+    <section class="beat" id="b11" data-sec="5" data-title="Measure" data-cap="The right-angled triangle, live. Every side is 1.57, every angle 90.0°, the area 1.57.">
+        <figure class="part live" data-frame="f11" data-order="1" style="--n:1;--share:1;--ar:1">
+            <div class="media"><riemann-diagram src="stage-5b-right-angles.json" id="live5" interactive alt="A triangle with three right angles on the sphere, filled yellow, with green angle marks; points A and B can be dragged."></riemann-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B. Every side is 1.57, every angle is 90.0° and the area is 1.57; this figure draws no measurements.</span><button type="button" class="btn quiet" data-reset="live5">Reset</button></figcaption>
+        </figure>
+        <p>You can also measure a circle, which gives its circumference.</p>
+        <div class="tip"><p><strong>Tip.</strong> An angle is measured clockwise from the first point you click to the third, as you see it from outside the sphere. If you see 289.5° where you expected 70.5°, click the points in the opposite order.</p></div>
+    </section>
+    <section class="beat has-h2" id="b12" data-sec="6" data-title="Save and export" data-cap="The Export window, set as in steps 3 to 5.">
+        <h2>6. Save and export</h2>
+        <ol>
+            <li>Choose <strong>File → Save</strong> (⌘S) and pick a name. The diagram is saved as a <code>.json</code> file.</li>
+            <li>Open it again at any time with <strong>File → Open</strong> (⌘O).</li>
+        </ol>
+        <p>The file stores the construction, labels, styles, measurements and how the sphere is turned. It does not store the grid or whether the back face is shown.</p>
+        <p>To use the diagram in a document or on a web page, export it as a picture.</p>
+        <ol start="3">
+            <li>Choose <strong>File → Export</strong> (⌘E).</li>
+            <li>Under <strong>Method</strong>, choose <strong>Canvas</strong>. Under <strong>Format</strong>, choose <strong>PNG</strong>.</li>
+            <li>Click <strong>Export</strong> and pick a name.</li>
+        </ol>
+        <figure class="part" data-frame="f12" data-order="1">
+            <div class="media"><img src="../images/getting-started/13-export.png" width="452" height="309" alt="The Export window with Canvas and PNG selected, Include grid ticked."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The Export window with Canvas and PNG selected, Include grid ticked.</span></span></figcaption>
+        </figure>
+        <p>The picture shows the sphere turned the way it is on screen. <strong>Canvas</strong> exports the whole sphere at the size shown in <strong>Diameter</strong>, and <strong>Custom</strong> lets you set the width, height and scale yourself. Untick <strong>Include grid</strong> to leave out the meridians and parallels, tick <strong>Include back face</strong> to draw the far side faintly, and tick <strong>Transparent background</strong> to leave out the background. Choose <strong>SVG</strong> or <strong>PDF</strong> for a picture that stays sharp at any size.</p>
+    </section>
+    <section class="beat has-h2" id="b13" data-sec="7" data-title="Constructions" data-cap="Perpendicular Line, step 3: the orange preview before the second click.">
+        <h2>7. Constructions</h2>
+        <p class="lead-in">A construction is a recipe: you give it a few objects and it builds the rest.</p>
+        <h3>Use a built-in construction</h3>
+        <p>The <strong>Construction</strong> menu has three: <strong>Midpoint</strong>, <strong>Perpendicular Line</strong> and <strong>Reflection Point</strong>.</p>
+        <ol>
+            <li>Choose <strong>Construction → Perpendicular Line</strong>. A hint at the bottom of the canvas asks for the first input: a point.</li>
+            <li>Click C.</li>
+            <li>Move the pointer to side AB. An orange preview shows the line through C at right angles to AB. Click AB.</li>
+        </ol>
+        <figure class="part" data-frame="f13" data-order="1">
+            <div class="media"><img src="../images/getting-started/14-perpendicular.png" width="570" height="584" alt="The pointer on side AB, an orange great circle through C crossing AB at right angles, and the hint &quot;Input 2: select a geodesic&quot;."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The pointer on side AB, an orange great circle through C crossing AB at right angles, and the hint &quot;Input 2: select a geodesic&quot;.</span></span></figcaption>
+        </figure>
+        <p>The new line is a whole great circle. It meets AB at its midpoint.</p>
+    </section>
+    <section class="beat" id="b14" data-sec="7" data-title="Constructions" data-cap="Recording, part-way through step 4.">
+        <h3>Record your own</h3>
+        <p>You built the triangle by hand. Record those steps once and the app can repeat them from any two points.</p>
+        <ol>
+            <li>Save your diagram, then choose <strong>File → New</strong> (⌘N).</li>
+            <li>Click <strong>Point</strong> and place two points.</li>
+            <li>Choose <strong>Construction → Start Recording</strong> (⌘R). An orange border appears around the canvas. The two points are the inputs of your construction.</li>
+            <li>Build the triangle as before: the segment, the two circles, the point where they cross, and the other two sides.</li>
+            <li>Hide the two circles.</li>
+        </ol>
+        <figure class="part" data-frame="f14" data-order="1">
+            <div class="media"><img src="../images/getting-started/15-recording.png" width="577" height="602" alt="The canvas with an orange border and the banner &quot;Recording Construction&quot;, with the triangle partly built."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The canvas with an orange border and the banner &quot;Recording Construction&quot;, with the triangle partly built.</span></span></figcaption>
+        </figure>
+        <ol start="6">
+            <li>Choose <strong>Construction → Save Recording</strong> (⌘⇧S). Name the file <code>equilateralTriangle</code>. The file name becomes the construction's name.</li>
+        </ol>
+        <p>The <strong>File</strong> menu is unavailable while you record.</p>
+        <div class="tip"><p><strong>Tip.</strong> When you start recording, every visible point, line and circle becomes an input. Hide anything that should not be one before you start.</p></div>
+        <div class="tip"><p><strong>Tip.</strong> Esc also cancels a recording, and throws away what you recorded, when there is no shape in progress to cancel. Press it only once.</p></div>
+    </section>
+    <section class="beat" id="b15" data-sec="7" data-title="Constructions" data-cap="State after step 3: two triangles, the second built by the construction.">
+        <h3>Apply it</h3>
+        <ol>
+            <li>Choose <strong>Construction → Load Construction</strong> (⌘L) and pick <code>equilateralTriangle.json</code>. It appears in the <strong>Custom Constructions</strong> table.</li>
+        </ol>
+        <figure class="part" data-frame="f15" data-order="1" style="--n:2;--share:0.4">
+            <div class="media"><img src="../images/getting-started/16-constructions-table.png" width="428" height="104" alt="The Custom Constructions table with one row, equilateralTriangle, taking two points as inputs."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The Custom Constructions table with one row, equilateralTriangle, taking two points as inputs.</span></span></figcaption>
+        </figure>
+        <ol start="2">
+            <li>Click <strong>Point</strong> and place two new points.</li>
+            <li>Click <strong>Apply</strong> in the table. Click the first new point, then move to the second. An orange preview shows the triangle. Click.</li>
+        </ol>
+        <figure class="part" data-frame="f15" data-order="2" style="--n:2;--share:0.6">
+            <div class="media"><img src="../images/getting-started/17-applied.png" width="570" height="570" alt="Two equilateral triangles on the sphere, the second one built by the construction."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Two equilateral triangles on the sphere, the second one built by the construction.</span></span></figcaption>
+        </figure>
+        <p>The circles you hid while recording stay hidden in the result. Click the two points in the other order and the triangle appears on the other side of the segment.</p>
+        <p>Loaded constructions are not remembered when you quit. Keep them in one folder and load them all at once with <strong>Construction → Load from Folder...</strong> (⌘⇧L).</p>
+    </section>
+
+</div>
+
+<aside class="stage" aria-label="Figure for the step you are reading">
+    <div class="stage-head">
+        <div class="stage-bar">
+            <p class="stage-sec"><b>1</b>&ensp;Draw an equilateral triangle</p>
+            <p class="stage-count">Figure <b class="stage-num">1</b> of 15</p>
+        </div>
+        <nav class="rail" aria-label="Figures">
+            <a href="#b1" aria-label="Figure 1, section 1"></a>
+            <a href="#b2" aria-label="Figure 2, section 1"></a>
+            <a href="#b3" aria-label="Figure 3, section 1"></a>
+            <a href="#b4" class="gap" aria-label="Figure 4, section 2"></a>
+            <a href="#b5" aria-label="Figure 5, section 2"></a>
+            <a href="#b6" class="gap" aria-label="Figure 6, section 3"></a>
+            <a href="#b7" aria-label="Figure 7, section 3"></a>
+            <a href="#b8" class="gap" aria-label="Figure 8, section 4"></a>
+            <a href="#b9" class="gap" aria-label="Figure 9, section 5"></a>
+            <a href="#b10" aria-label="Figure 10, section 5"></a>
+            <a href="#b11" aria-label="Figure 11, section 5"></a>
+            <a href="#b12" class="gap" aria-label="Figure 12, section 6"></a>
+            <a href="#b13" class="gap" aria-label="Figure 13, section 7"></a>
+            <a href="#b14" aria-label="Figure 14, section 7"></a>
+            <a href="#b15" aria-label="Figure 15, section 7"></a>
+        </nav>
+        <p class="stage-cap" aria-live="polite"></p>
+    </div>
+    <div class="frames">
+        <div class="frame" id="f1"></div>
+        <div class="frame" id="f2"></div>
+        <div class="frame" id="f3"></div>
+        <div class="frame solo" id="f4"></div>
+        <div class="frame" id="f5"></div>
+        <div class="frame" id="f6"></div>
+        <div class="frame" id="f7"></div>
+        <div class="frame solo" id="f8"></div>
+        <div class="frame solo" id="f9"></div>
+        <div class="frame solo" id="f10"></div>
+        <div class="frame solo" id="f11"></div>
+        <div class="frame solo" id="f12"></div>
+        <div class="frame solo" id="f13"></div>
+        <div class="frame solo" id="f14"></div>
+        <div class="frame" id="f15"></div>
+    </div>
+</aside>
+</div>
+
+<section class="gs-next" aria-labelledby="where-next">
+    <div class="wrap">
+        <h2 id="where-next">Where next</h2>
+        <ul>
+            <li>Questions or problems: <a href="https://github.com/cartowong/riemann-sketchpad/issues">open an issue on GitHub</a>.</li>
+            <li>New versions and what changed: <a href="https://github.com/cartowong/riemann-sketchpad/releases">releases</a> and the <a href="https://github.com/cartowong/riemann-sketchpad/blob/main/docs/CHANGELOG.md">changelog</a>.</li>
+            <li>Put your diagrams on a web page, with draggable points and a sphere readers can turn: see the <a href="../riemann-sketchpad-js/index.html">riemann-sketchpad-js demo</a>.</li>
+            <li>The same tools on a flat plane and in the hyperbolic plane: <a href="https://cartowong.github.io/euclid-sketchpad/">Euclid Sketchpad</a> and <a href="https://cartowong.github.io/poincare-sketchpad/">Poincaré Sketchpad</a>.</li>
+        </ul>
+    </div>
+</section>
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-in">
+        <nav aria-label="Footer">
+            <a href="../privacy/index.html">Privacy Policy</a>
+            <a href="https://github.com/cartowong/riemann-sketchpad/issues">Support</a>
+            <a href="https://github.com/cartowong/riemann-sketchpad">GitHub</a>
+        </nav>
+        <p>&copy; 2026 Carto Wong</p>
+    </div>
+</footer>
+</body>
+</html>
