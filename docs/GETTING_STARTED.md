@@ -4,13 +4,13 @@ This is the source text and asset list for the "Getting Started" page of the pro
 
 The Download page and the site navigation are planned in [DOWNLOAD_PAGE.md](DOWNLOAD_PAGE.md).
 
-**Status** (2026-12-06)
+**Status** (2026-12-13)
 
 - Text: drafted. Every UI name, menu item, shortcut, hint and table column was checked against the source code (`ui/SketchpadApp.kt`, `ui/SphereCanvasPane.kt`, `ui/Sidebar.kt`, `ui/Toolbar.kt`, the tools, `export/ExportDialog.kt`). It has not yet been followed click by click in the running app.
 - Stage diagrams: written to `docs/getting-started/` (see [Stage files](#stage-files)). All load through `DiagramSerializer`, every object is defined, and the measurements quoted below are the app's own output.
 - Screenshots: **captured** (2026-12-13), all 17, in `docs/images/getting-started/`, from the installed 2.0.1 app at 1× (not Retina). Canvas shots were trimmed afterwards so the sphere (530 px across) sits in the same place in each: 3, 4, 5, 8 and 17 are 570×570; 6 and 7 are 558×607; 9 is 570×586 (to fit the menu); 11 and 12 are 1005×656; 14 is 570×584 (to fit the hint). Where a capture was too tight the margin was filled with the canvas gray (232, 232, 232).
 - Checked during capture: the gray dot shows at the upper crossing (shot 4); the perpendicular preview passes through C and the hint reads "Input 2: select a geodesic" (shot 14). The preview is drawn as a thin, pale orange-red line, and the hovered side AB turns blue.
-- Page: not yet built.
+- Page: **built** (2026-12-13) as `docs/getting-started/index.html`, on Euclid's pinned-stage layout with `site.css`/`site.js`. Live figures for stages 1, 2, 3 (twice: straight on, and turned with the back face), 3b, 4 and 5b. Section 5 has two step groups for the right-angle triangle (screenshot 12, then the live figure), because a two-part frame overflowed the pinned stage, so the page has 15 step groups. There is no live `stage-6-applied.json` figure, because it was too small in a three-part frame. The pinned stage was tuned at 1440×900 only.
 
 **Conventions for the page**
 
@@ -374,7 +374,6 @@ These could not be confirmed from the code; the capture session should check the
 
 - That following sections 1–7 click by click gives the states in the stage files. In particular, that a reader's own A and B, placed "a few centimetres apart", give a triangle whose upper crossing is on the front of the sphere (it is, unless the points are placed near the edge).
 - Section 5, step 6: that dragging B towards the right edge reaches sides of 1.57 while C stays on the front. By calculation it does (with A where the stage file has it, B near (0.85, −0.30, 0.43) puts C near (0.12, 0.91, 0.40)), but a reader's own triangle may differ. The page could instead say "Open `stage-5b-right-angles.json`" if this proves awkward; the file would then need a download link.
-- Default labels continue across **File → New** and **File → Open** in one session and ignore labels already in use. This is a bug, recorded in `docs/HANDOFF.md` (Known Issues 7) together with what the page should change once it is fixed. Until then the page does not mention it; the "rename" bullet in section 4 covers fixing a wrong letter, and the capture session should start from a fresh launch.
 - The angle-order tip says 289.5° for the reversed angle (360° − 70.5°). Check once in the app.
 
 ## Notes for the design session

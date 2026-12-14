@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Product website: a Getting Started page (draw an equilateral triangle on the sphere, turn it, measure it, and record it as a construction, with screenshots and live figures) and a Download page
+- Product website: the Home, Getting Started and Download pages share a header with navigation, and the Home page's Download link opens the new Download page
+
 ## [2.0.1] - 2026-12-13
 
 ### Fixed

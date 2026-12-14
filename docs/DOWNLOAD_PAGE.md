@@ -2,7 +2,7 @@
 
 This plans two things for the product website (`docs/`, served by GitHub Pages at `https://cartowong.github.io/riemann-sketchpad/`): a Download page, and the navigation that ties it to the Home page and the Getting Started page ([GETTING_STARTED.md](GETTING_STARTED.md)). It follows what Euclid Sketchpad shipped on 2026-12-06 (`EuclidSketchpad/docs/download/index.html`, `site.css`, `site.js`, `fonts/`), adapted to this app.
 
-**Status** (2026-12-06): planned. Nothing built yet. The Download page needs no screenshots.
+**Status** (2026-12-13): **built**. `docs/download/index.html`, shared `site.css`, `site.js` and `fonts/`, and the Home page moved onto them. "Built for Apple silicon" still needs confirming on the next release's `.dmg`.
 
 ## Standing rule: nothing version-specific
 
